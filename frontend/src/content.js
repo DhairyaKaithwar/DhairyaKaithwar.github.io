@@ -1,6 +1,6 @@
 export const hero = {
   positioning: "Full-stack engineer who builds reliable backends, agentic AI systems and the frontends on top of them.",
-  subline: "I learn most from what breaks. Here are four failures and how I fixed them.",
+  subline: "I work from my mistakes: what breaks teaches me more than what works.",
 };
 
 export const timeline = [
