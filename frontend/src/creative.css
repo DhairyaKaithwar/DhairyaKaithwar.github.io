@@ -786,3 +786,26 @@ h1 em, h2 em { font-style: italic; font-weight: 400; }
 }
 @media (prefers-reduced-motion: reduce) and (min-width: 768px) { .exhibit-stage { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) { .viz { flex: none; height: 120px; } }
+
+/* ---- V2 step 5: skills live dots, achievement gauge ---- */
+.chip-linked .chip-btn { display: inline-flex; align-items: center; gap: 9px; }
+.chip-linked .chip-btn::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--signal) 70%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chip-linked .chip-btn::before { animation: live-dot 2.4s ease-in-out infinite; }
+}
+@keyframes live-dot { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+.chip-linked .chip-btn { padding-left: 14px; }
+
+.stat-tile { position: relative; }
+.gauge { position: absolute; top: 28px; right: 28px; width: 56px; height: 56px; overflow: visible; }
+.gauge circle { fill: none; stroke-width: 2; }
+.gauge-track { stroke: var(--hairline); }
+.gauge-fill { stroke: var(--signal); stroke-linecap: round; filter: drop-shadow(0 0 4px color-mix(in srgb, var(--signal) 55%, transparent)); }

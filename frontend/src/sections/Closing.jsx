@@ -9,6 +9,33 @@ import { achievementTiles, links, contact } from "@/content";
 
 export const Skills = SkillRows;
 
+// A thin circular gauge that fills to the figure itself (99.37%). It adds no new number.
+const isPercentile = (t) => /percentile/.test(t.rest);
+
+const Gauge = ({ value }) => {
+  const ring = useRef(null);
+  useEffect(() => {
+    const el = ring.current;
+    const mm = gsap.matchMedia();
+    mm.add(MQ.motion, () => {
+      gsap.set(el, { drawSVG: "0% 0%" });
+      const tween = gsap.to(el, {
+        drawSVG: `0% ${value}%`, duration: 1.8, ease: EASE, delay: 0.4,
+        scrollTrigger: { trigger: el, start: "top 88%", once: true },
+      });
+      return () => { tween.scrollTrigger?.kill(); tween.kill(); };
+    });
+    mm.add(MQ.reduced, () => { gsap.set(el, { drawSVG: `0% ${value}%` }); });
+    return () => mm.revert();
+  }, [value]);
+  return (
+    <svg className="gauge" viewBox="0 0 64 64" aria-hidden="true">
+      <circle className="gauge-track" cx="32" cy="32" r="27" />
+      <circle ref={ring} className="gauge-fill" cx="32" cy="32" r="27" transform="rotate(-90 32 32)" />
+    </svg>
+  );
+};
+
 export const Achievements = () => {
   const grid = useRef(null);
 
@@ -51,7 +78,8 @@ export const Achievements = () => {
       <h2 className="section-title mt-6">Achievements</h2>
       <div ref={grid} className="stat-grid" data-testid="achievements-list">
         {achievementTiles.map((t, i) => (
-          <div key={t.caption} className="stat-tile" data-testid={`achievement-tile-${i + 1}`}>
+          <div key={t.caption} className={`stat-tile ${isPercentile(t) ? "has-gauge" : ""}`} data-testid={`achievement-tile-${i + 1}`}>
+            {isPercentile(t) && <Gauge value={parseFloat(t.figure)} />}
             <p className="stat-figure">
               {t.lead && <span className="stat-small">{t.lead}</span>}
               {t.count ? <Odometer value={t.figure} delay={0.3 + i * 0.12} /> : <span>{t.figure}</span>}
