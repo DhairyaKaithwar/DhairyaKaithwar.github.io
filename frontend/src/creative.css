@@ -992,3 +992,8 @@ html.menu-open .site-header { background: transparent; border-bottom-color: tran
   /* clear the note and the card's 6px outer ring */
   .museum-wall.is-pinned .exhibit-stage { margin-top: 24px; }
 }
+
+/* /wispr: responsive 16:9 video embed and log entry titles */
+.video-slot { display: block; position: relative; width: 100%; max-width: 960px; min-width: 0; aspect-ratio: 16 / 9; overflow: hidden; }
+.video-slot iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: inherit; background: var(--panel); }
+.wispr-log-title { font-family: "EB Garamond", serif; font-size: 1.4rem; font-weight: 500; line-height: 1.15; color: var(--text); }
