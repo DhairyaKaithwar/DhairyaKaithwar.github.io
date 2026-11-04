@@ -220,7 +220,7 @@ export const SkillRows = () => {
 
   return (
     <section id="skills" ref={section} data-testid="skills-section" className="section">
-      <h2 data-reveal className="section-title">Skills</h2>
+      <h2 className="section-title">Skills</h2>
       <div className="mt-16 flex flex-col gap-12">
         {skills.map((s, i) => (
           <Row key={s.group} group={s.group} items={s.items} index={i} reduced={reduced} register={register} />

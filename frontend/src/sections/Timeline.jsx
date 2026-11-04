@@ -134,7 +134,7 @@ export const Timeline = () => {
       <div className="timeline-inner">
         <div className="timeline-left">
           <span data-reveal className="label-chip" data-testid="timeline-label">My story</span>
-          <h2 data-reveal className="section-title timeline-heading mt-6">Let's go back in time</h2>
+          <h2 className="section-title timeline-heading mt-6">Let's go back in time</h2>
           <div className="timeline-year-box">
             <div ref={roller}>
               <YearRoller digits={cur.digits} scrubbed={pinned} />

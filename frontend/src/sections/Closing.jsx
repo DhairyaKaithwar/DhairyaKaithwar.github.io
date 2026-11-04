@@ -46,7 +46,7 @@ export const Achievements = () => {
 
   return (
     <section id="achievements" data-testid="achievements-section" className="section">
-      <h2 data-reveal className="section-title">Achievements</h2>
+      <h2 className="section-title">Achievements</h2>
       <div ref={grid} className="stat-grid" data-testid="achievements-list">
         {achievementTiles.map((t, i) => (
           <div key={t.caption} className="stat-tile" data-testid={`achievement-tile-${i + 1}`}>

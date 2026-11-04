@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { Placeholder } from "@/components/Placeholder";
 import { useReveal } from "@/lib/smoothScroll";
+import { useHeadingReveals } from "@/lib/headings";
 
 // Every block stays a placeholder until Dhairya writes it in his own words.
 const logItems = [1, 2, 3, 4];
@@ -10,6 +11,7 @@ const flowNotes = [1, 2, 3];
 export default function Wispr() {
   const ref = useRef(null);
   useReveal(ref);
+  useHeadingReveals(ref);
   return (
     <main ref={ref} data-testid="wispr-page" className="section min-h-[100dvh]">
       {/* 1. Heading and intro */}
@@ -27,7 +29,7 @@ export default function Wispr() {
 
       {/* 3. Voice build log */}
       <section data-testid="voice-build-log" className="mt-24 text-measure">
-        <h2 data-reveal className="section-title">Voice build log</h2>
+        <h2 className="section-title">Voice build log</h2>
         <ol data-reveal className="wispr-log mt-8">
           {logItems.map((n) => (
             <li key={n} data-testid={`voice-build-log-item-${n}`}>
@@ -41,7 +43,7 @@ export default function Wispr() {
 
       {/* 4. Before and after */}
       <section data-testid="wispr-before-after" className="mt-24">
-        <h2 data-reveal className="section-title text-measure">Typed versus spoken</h2>
+        <h2 className="section-title text-measure">Typed versus spoken</h2>
         <div data-reveal className="wispr-compare mt-8">
           <div className="wispr-card">
             <span className="wispr-label">The one line I would have typed</span>
@@ -56,7 +58,7 @@ export default function Wispr() {
 
       {/* 5. Notes on Flow for Indian users */}
       <section data-testid="wispr-flow-notes" className="mt-24 text-measure">
-        <h2 data-reveal className="section-title">Notes on Flow for Indian users</h2>
+        <h2 className="section-title">Notes on Flow for Indian users</h2>
         <ul data-reveal className="mt-8 flex flex-col gap-3 list-disc pl-5">
           {flowNotes.map((n) => (
             <li key={n}><Placeholder>observation {n}</Placeholder></li>

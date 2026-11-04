@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 import { useReveal, useCountUp } from "@/lib/smoothScroll";
+import { useHeadingReveals } from "@/lib/headings";
 import { Hero } from "@/sections/Hero";
 import { Intro } from "@/components/Intro";
 import { Timeline } from "@/sections/Timeline";
@@ -22,6 +23,7 @@ export default function Home() {
     setReady(true);
   }, []);
   useReveal(ref);
+  useHeadingReveals(ref);
   useCountUp(ref);
   return (
     <main ref={ref} data-testid="home-page">

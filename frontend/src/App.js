@@ -9,6 +9,8 @@ import { useParams } from "react-router-dom";
 const StoryRoute = () => <Story key={useParams().id} />;
 import { Nav } from "@/components/Nav";
 import { ThemeCord } from "@/components/ThemeCord";
+import { Cursor } from "@/components/Cursor";
+import { PageTransitions } from "@/components/PageTransitions";
 import { useSmoothScroll } from "@/lib/smoothScroll";
 
 function App() {
@@ -18,6 +20,8 @@ function App() {
       <div className="grain" aria-hidden="true" />
       <Nav />
       <ThemeCord />
+      <Cursor />
+      <PageTransitions />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/wispr" element={<Wispr />} />
