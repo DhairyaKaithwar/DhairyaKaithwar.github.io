@@ -93,11 +93,30 @@ body { font-size: 17px; }
   .tl-meta-row { display: flex; align-items: center; gap: 24px; margin-top: 12px; }
   .tl-meta-row .tl-current-range { margin-top: 0; }
   .tl-counter { font-size: 13px; letter-spacing: 0.14em; font-variant-numeric: tabular-nums; }
+  .timeline-right { position: relative; }
   .tl-list { position: relative; }
-  .tl-glow {
+  .tl-track { display: none; }
+  .timeline.is-pinned .tl-track {
     display: block;
     position: absolute;
-    left: -7.5px;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: var(--tl-avail, 100%);
+    background: var(--line);
+  }
+  .timeline.is-pinned .tl-list { border-left-color: transparent; }
+  .tl-track-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    transform-origin: top center;
+    transform: scaleY(0);
+  }
+  .timeline.is-pinned .tl-glow {
+    display: block;
+    position: absolute;
+    left: -6px;
     top: 2px;
     width: 13px;
     height: 13px;
@@ -107,8 +126,8 @@ body { font-size: 17px; }
     z-index: 1;
   }
   .tl-entry.is-active .tl-dot { background: var(--bg); border-color: var(--accent); transform: none; }
-  .timeline.is-pinned .tl-entry > *:not(.tl-dot) { opacity: 0.16; }
-  .timeline.is-pinned .tl-entry.is-active > *:not(.tl-dot) { opacity: 1; }
+  /* Dimming is driven from scroll progress on .tl-body, not by CSS. */
+  .timeline.is-pinned .tl-entry > *:not(.tl-dot) { opacity: 1; transition: none; }
 }
 
 /* Museum doors */

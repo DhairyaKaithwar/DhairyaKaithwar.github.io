@@ -83,7 +83,7 @@ async function runConfig({ w, h, theme, reduced }) {
       if (top != null) {
         const pinned = !reduced && w >= 768;
         for (let i = 0; i < 4; i++) {
-          const y = pinned ? top + ((i + 0.5) / 4) * 4 * vh * 0.7 : top + i * vh * 0.8;
+          const y = pinned ? top + (0.08 + 0.84 * (i / 3)) * 4 * vh * 0.8 : top + i * vh * 0.8;
           await scrollToY(page, y, 1300);
           await shot(`02-timeline-${i + 1}`);
         }
