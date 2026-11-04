@@ -4,7 +4,7 @@ import { YearRoller } from "@/components/YearRoller";
 import { timeline } from "@/content";
 import { Num } from "@/components/Num";
 import { SectionIndex } from "@/components/SectionIndex";
-import { gsap, ScrollTrigger, EASE, MQ } from "@/lib/motion";
+import { gsap, ScrollTrigger, EASE, MQ, scrambleIn, prefersReduced } from "@/lib/motion";
 
 const N = timeline.length;
 const DIGITS = timeline.map((t) => t.digits.split("").map(Number));
@@ -30,7 +30,7 @@ const usePinnedTimeline = (refs, setActive, setPinned) => {
       const { section, list, glow, track, fill, roller, right } = refs;
       const strips = roller.current.querySelectorAll(".roller-strip");
       const entries = [...list.current.querySelectorAll(":scope > .tl-entry")];
-      const bodies = entries.map((e) => e.querySelector(".tl-body"));
+      const bodies = entries; // whole glass cards dim, not just their text
       const m = { tops: [], D: 0, avail: 0 };
       const nodes = [list.current, glow.current, fill.current];
       let shown = -1;
@@ -42,6 +42,10 @@ const usePinnedTimeline = (refs, setActive, setPinned) => {
         m.tops = entries.map((e) => e.offsetTop);
         m.D = Math.max(0, list.current.offsetHeight - m.avail);
         section.current.style.setProperty("--tl-avail", `${m.avail}px`);
+        // The line is an SVG path as tall as the pinned stage; DrawSVG draws it as you scroll.
+        track.current.setAttribute("viewBox", `0 0 2 ${m.avail}`);
+        track.current.setAttribute("height", m.avail);
+        track.current.querySelectorAll("path").forEach((pa) => pa.setAttribute("d", `M1 0V${m.avail}`));
       };
 
       const update = (p) => {
@@ -60,8 +64,8 @@ const usePinnedTimeline = (refs, setActive, setPinned) => {
         const dotY = top + listY;
         gsap.set(list.current, { y: listY });
         gsap.set(glow.current, { y: dotY });
-        gsap.set(fill.current, { scaleY: clamp01((dotY + 8) / m.avail) });
-        bodies.forEach((b, k) => gsap.set(b, { opacity: Math.max(0.16, 1 - Math.abs(pos - k) * 1.4) }));
+        gsap.set(fill.current, { drawSVG: `0% ${clamp01((dotY + 34) / m.avail) * 100}%` });
+        bodies.forEach((b, k) => gsap.set(b, { opacity: Math.max(0.35, 1 - Math.abs(pos - k) * 1.2) }));
         const idx = Math.round(pos);
         if (idx !== shown) {
           shown = idx;
@@ -121,6 +125,19 @@ export const Timeline = () => {
   const [refs] = useState(() => ({ section, list, glow, track, fill, right, roller }));
   usePinnedTimeline(refs, setActive, setPinned);
 
+  // The date range under the year decodes whenever the active entry changes (text is set imperatively).
+  const rangeEl = useRef(null);
+  const firstRange = useRef(true);
+  useEffect(() => {
+    const el = rangeEl.current;
+    el.textContent = timeline[active].range;
+    const skip = firstRange.current || !pinned || prefersReduced();
+    firstRange.current = false;
+    if (skip) return;
+    const tween = scrambleIn(el, { onComplete: () => { el.textContent = timeline[active].range; } });
+    return () => { tween.kill(); el.textContent = timeline[active].range; };
+  }, [active, pinned]);
+
   // The active entry's bullet points stagger in as it takes the stage.
   useEffect(() => {
     if (!pinned) return;
@@ -141,13 +158,16 @@ export const Timeline = () => {
               <YearRoller digits={cur.digits} scrubbed={pinned} />
             </div>
             <div className="tl-meta-row">
-              <p className="tl-current-range muted" data-testid="timeline-current-range">{cur.range}</p>
+              <p ref={rangeEl} className="tl-current-range muted" data-testid="timeline-current-range" />
               <p className="tl-counter" data-testid="timeline-counter">{pad(active + 1)} / {pad(N)}</p>
             </div>
           </div>
         </div>
         <div className="timeline-right" ref={right}>
-          <div ref={track} className="tl-track" aria-hidden="true"><span ref={fill} className="tl-track-fill" /></div>
+          <svg ref={track} className="tl-svg" width="2" aria-hidden="true" preserveAspectRatio="none">
+            <path className="tl-svg-base" d="M1 0V100" />
+            <path ref={fill} className="tl-svg-draw" d="M1 0V100" />
+          </svg>
           <span ref={glow} className="tl-glow" aria-hidden="true" data-testid="timeline-glow-dot" />
           <ol ref={list} className="tl-list" data-testid="timeline-list">
             {timeline.map((t, i) => <Entry key={t.entry} t={t} i={i} active={i === active} />)}

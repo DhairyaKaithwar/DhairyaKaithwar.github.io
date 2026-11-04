@@ -95,24 +95,20 @@ body { font-size: 17px; }
   .tl-counter { font-size: 13px; letter-spacing: 0.14em; font-variant-numeric: tabular-nums; }
   .timeline-right { position: relative; }
   .tl-list { position: relative; }
-  .tl-track { display: none; }
-  .timeline.is-pinned .tl-track {
+  .tl-svg { display: none; }
+  .timeline.is-pinned .tl-svg {
     display: block;
     position: absolute;
     left: 0;
     top: 0;
-    width: 1px;
-    height: var(--tl-avail, 100%);
-    background: var(--line);
+    width: 2px;
+    overflow: visible;
+    pointer-events: none;
   }
+  .tl-svg path { fill: none; stroke-width: 1; }
+  .tl-svg-base { stroke: var(--hairline); }
+  .tl-svg-draw { stroke: var(--signal); filter: drop-shadow(0 0 3px color-mix(in srgb, var(--signal) 70%, transparent)); }
   .timeline.is-pinned .tl-list { border-left-color: transparent; }
-  .tl-track-fill {
-    position: absolute;
-    inset: 0;
-    background: var(--accent);
-    transform-origin: top center;
-    transform: scaleY(0);
-  }
   .timeline.is-pinned .tl-glow {
     display: block;
     position: absolute;
@@ -124,6 +120,19 @@ body { font-size: 17px; }
     background: var(--accent);
     box-shadow: 0 0 0 5px rgba(255, 169, 70, 0.18), 0 0 18px 4px rgba(255, 169, 70, 0.4);
     z-index: 1;
+  }
+  /* comet tail trailing above the head */
+  .timeline.is-pinned .tl-glow::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 60%;
+    width: 2px;
+    height: 76px;
+    margin-left: -1px;
+    border-radius: 2px;
+    background: linear-gradient(to top, var(--signal), transparent);
+    opacity: 0.9;
   }
   .tl-entry.is-active .tl-dot { background: var(--bg); border-color: var(--accent); transform: none; }
   /* Dimming is driven from scroll progress on .tl-body, not by CSS. */
@@ -730,10 +739,9 @@ h1 em, h2 em { font-style: italic; font-weight: 400; }
   background: var(--glass);
   border: 0;
   border-radius: 22px;
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--text) 14%, transparent),
-    0 0 0 6px var(--glass),
-    0 0 0 7px var(--hairline);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 14%, transparent), 0 0 0 6px var(--glass);
+  outline: 1px solid var(--hairline);
+  outline-offset: 6px;
 }
 .stat-tile { border-radius: 22px; margin: 7px; }
 .stat-grid { gap: 28px; }
@@ -825,3 +833,17 @@ h1 em, h2 em { font-style: italic; font-weight: 400; }
   pointer-events: none;
 }
 @media (prefers-reduced-motion: reduce) { .intro-pill::after { animation: none; opacity: 0.3; } }
+
+/* ---- V2 step 3: glass timeline entries ---- */
+.tl-entry { padding: 28px 32px; border-radius: 22px; background: var(--glass); margin: 0 8px;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 12%, transparent), 0 0 0 6px var(--glass);
+  outline: 1px solid var(--hairline); outline-offset: 6px; }
+.tl-list { gap: 56px; }
+@media (min-width: 768px) {
+  .tl-entry { margin: 0; }
+  .tl-list { padding-left: 52px; gap: 64px; }
+  .tl-dot { left: -58px; top: 34px; }
+  .tl-glow { top: 28px; left: -6px; }
+  .timeline.is-pinned .tl-glow { top: 28px; }
+}
+.tl-entry.is-active { outline-color: color-mix(in srgb, var(--signal) 55%, var(--hairline)); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 18%, transparent), 0 0 0 6px var(--glass), 0 0 28px color-mix(in srgb, var(--signal) 10%, transparent); }
