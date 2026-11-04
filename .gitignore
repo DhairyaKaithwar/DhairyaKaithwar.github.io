@@ -89,3 +89,12 @@ android-sdk/
 frontend/build/
 
 package-lock.json
+
+# Local working files (briefs, installed skill, reference frames)
+.agents/
+.claude/
+skills-lock.json
+references/
+DESIGN_REVISION.md
+DIGICRAFT_REWORK.md
+PREMIUM_PASS.md
