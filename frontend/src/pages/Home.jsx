@@ -7,7 +7,7 @@ import { Intro } from "@/components/Intro";
 import { Timeline } from "@/sections/Timeline";
 import { DigicraftWork } from "@/sections/DigicraftWork";
 import { MuseumWall } from "@/sections/MuseumWall";
-import { Skills, Achievements, Contact } from "@/sections/Closing";
+import { Skills, Contact } from "@/sections/Closing";
 import { Footer } from "@/components/Footer";
 
 const INTRO_KEY = "introSeen";
@@ -37,7 +37,6 @@ export default function Home() {
       <DigicraftWork />
       <MuseumWall />
       <Skills />
-      <Achievements />
       <Contact />
       <Footer />
     </main>
