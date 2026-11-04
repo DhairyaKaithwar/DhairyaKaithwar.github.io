@@ -644,3 +644,6 @@ body { font-size: 17px; }
   background: #034F46;
   border-radius: 50% 50% 0 0 / 100% 100% 0 0;
 }
+
+/* Hide the system cursor only while the follower dot is active (fine pointer, motion allowed) */
+html.has-cursor-dot, html.has-cursor-dot * { cursor: none !important; }

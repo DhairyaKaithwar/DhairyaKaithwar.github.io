@@ -10,6 +10,7 @@ export const Cursor = () => {
     const mm = gsap.matchMedia();
     mm.add(`${MQ.finePointer} and ${MQ.motion}`, () => {
       const el = dot.current;
+      document.documentElement.classList.add("has-cursor-dot");
       gsap.set(el, { xPercent: -50, yPercent: -50, opacity: 0, scale: 1 });
       const x = gsap.quickTo(el, "x", { duration: 0.35, ease: "power3.out" });
       const y = gsap.quickTo(el, "y", { duration: 0.35, ease: "power3.out" });
@@ -36,6 +37,7 @@ export const Cursor = () => {
         window.removeEventListener("pointermove", move);
         window.removeEventListener("pointerover", over);
         document.documentElement.removeEventListener("pointerleave", leave);
+        document.documentElement.classList.remove("has-cursor-dot");
         gsap.set(el, { clearProps: "all" });
       };
     });
