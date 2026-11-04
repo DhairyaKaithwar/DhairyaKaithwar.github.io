@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger, MQ, prefersReduced } from "@/lib/motion";
 import { skills } from "@/content";
+import { SectionIndex } from "@/components/SectionIndex";
 
 // Skills that the Museum stories name explicitly. Verified against stories.js; do not extend without asking.
 const USED_IN = {
@@ -220,7 +221,8 @@ export const SkillRows = () => {
 
   return (
     <section id="skills" ref={section} data-testid="skills-section" className="section">
-      <h2 className="section-title">Skills</h2>
+      <SectionIndex n="03" label="Skills" />
+      <h2 className="section-title mt-6">Skills</h2>
       <div className="mt-16 flex flex-col gap-12">
         {skills.map((s, i) => (
           <Row key={s.group} group={s.group} items={s.items} index={i} reduced={reduced} register={register} />

@@ -1,8 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { gsap } from "gsap";
 
 const KEY = "theme";
-const systemDark = () => window.matchMedia("(prefers-color-scheme: dark)").matches;
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const applyTheme = (dark) => {
@@ -19,16 +18,6 @@ const applyTheme = (dark) => {
 
 const useTheme = () => {
   const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const onSystem = () => {
-      if (localStorage.getItem(KEY)) return;
-      setDark(mq.matches);
-      applyTheme(mq.matches);
-    };
-    mq.addEventListener("change", onSystem);
-    return () => mq.removeEventListener("change", onSystem);
-  }, []);
   const toggle = () => {
     const next = !document.documentElement.classList.contains("dark");
     localStorage.setItem(KEY, next ? "dark" : "light");

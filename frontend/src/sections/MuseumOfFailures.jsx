@@ -161,7 +161,7 @@ export const MuseumOfFailures = () => {
     <div id="museum" ref={panel} data-testid="museum-section" className={`panel-green museum-panel ${mode === "pinned" ? "is-pinned" : ""}`}>
       <section className="section museum-inner">
         <div className="flex items-end justify-between gap-8">
-          <h2 className="section-title">Museum of Failures</h2>
+          <h2 className="section-title">Museum of <em>Failures</em></h2>
           <div className="museum-progress" data-testid="museum-progress" aria-hidden="true">
             <span className="museum-count" data-testid="museum-progress-count">{pad(count)} / {pad(exhibits.length)}</span>
             <span className="museum-bar"><span ref={bar} className="museum-bar-fill" /></span>

@@ -69,7 +69,7 @@ export const Hero = ({ ready, portrait }) => {
       <div className="hero-inner">
         <div className="hero-copy">
           <h1 className="hero-greeting" data-testid="hero-greeting">
-            <span className="hero-greet-text">Hi, I'm Dhairya. I am a</span>
+            <span className="hero-greet-text">Hi, I'm <em>Dhairya</em>. I am a</span>
             <span className="sr-only"> {roles.join(", ")}</span>
             <RoleFlip roles={roles} />
           </h1>

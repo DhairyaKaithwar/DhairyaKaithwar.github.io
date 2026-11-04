@@ -647,3 +647,135 @@ body { font-size: 17px; }
 
 /* Hide the system cursor only while the follower dot is active (fine pointer, motion allowed) */
 html.has-cursor-dot, html.has-cursor-dot * { cursor: none !important; }
+
+/* ======================================================================
+   Warm Futurism, step 1: mono labels, italics, grid, bezel, buttons
+   ====================================================================== */
+
+/* Mono readout labels: section indices, counters, ranges, field labels */
+.mono,
+.label-chip, .skill-label, .tl-range, .tl-counter, .tl-current-range,
+.museum-count, .plaque-label, .plaque-no, .door-no, .wispr-label {
+  font-family: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.section-index { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
+.section-index::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 8px 1px color-mix(in srgb, var(--signal) 60%, transparent);
+}
+.tl-counter { font-size: 12px; letter-spacing: 0.08em; }
+
+/* One italic word per headline (styling only) */
+h1 em, h2 em { font-style: italic; font-weight: 400; }
+
+/* Blueprint grid */
+.bp-grid { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.bp-lines {
+  position: absolute;
+  top: -120px;
+  bottom: -120px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: min(1280px, calc(100% - 32px));
+  background-image:
+    repeating-linear-gradient(90deg, var(--grid-line) 0 1px, transparent 1px calc(100% / 12)),
+    repeating-linear-gradient(180deg, var(--grid-line) 0 1px, transparent 1px 120px);
+  box-shadow: 1px 0 0 var(--grid-line);
+  will-change: transform;
+}
+.bp-torch {
+  position: absolute;
+  inset: 0;
+  --tx: -999px;
+  --ty: -999px;
+  -webkit-mask-image: radial-gradient(circle 240px at var(--tx) var(--ty), #000, transparent 70%);
+  mask-image: radial-gradient(circle 240px at var(--tx) var(--ty), #000, transparent 70%);
+}
+.bp-hot {
+  background-image:
+    repeating-linear-gradient(90deg, var(--grid-hot) 0 1px, transparent 1px calc(100% / 12)),
+    repeating-linear-gradient(180deg, var(--grid-hot) 0 1px, transparent 1px 120px);
+  box-shadow: 1px 0 0 var(--grid-hot);
+}
+@media (hover: none), (pointer: coarse) { .bp-torch { display: none; } }
+
+/* Panel primitive: inset rounded panel with corner crosshairs (used by Museum and Contact) */
+.panel {
+  position: relative;
+  margin: 0 8px;
+  border-radius: 36px;
+  background: var(--panel);
+  border: 1px solid var(--hairline);
+}
+@media (min-width: 768px) { .panel { margin: 0 14px; } }
+.xh { position: absolute; width: 11px; height: 11px; pointer-events: none; }
+.xh::before, .xh::after { content: ""; position: absolute; background: color-mix(in srgb, var(--text) 38%, transparent); }
+.xh::before { left: 5px; top: 0; width: 1px; height: 11px; }
+.xh::after { top: 5px; left: 0; height: 1px; width: 11px; }
+.xh-tl { top: 18px; left: 18px; } .xh-tr { top: 18px; right: 18px; }
+.xh-bl { bottom: 18px; left: 18px; } .xh-br { bottom: 18px; right: 18px; }
+
+/* Double-Bezel glass: inner surface is the element, the shell is two rings (outer radius = inner + 6px) */
+.bezel,
+.stat-tile, .role-box, .plaque-card, .wispr-card {
+  background: var(--glass);
+  border: 0;
+  border-radius: 22px;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--text) 14%, transparent),
+    0 0 0 6px var(--glass),
+    0 0 0 7px var(--hairline);
+}
+.stat-tile { border-radius: 22px; margin: 7px; }
+.stat-grid { gap: 28px; }
+.role-box { border-left: 0; position: relative; margin: 7px; }
+.role-box::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18px;
+  bottom: 18px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--signal);
+  box-shadow: 0 0 10px var(--signal);
+}
+.plaque-card { background: color-mix(in srgb, var(--bg) 70%, var(--panel)); }
+
+/* Role card in the hero: glass */
+.role-card { background: var(--glass); border-color: var(--hairline); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 12%, transparent); }
+
+/* Lavender Button-in-Button pills with a metallic sheen on hover */
+.pill { position: relative; overflow: hidden; isolation: isolate; background: var(--act); }
+.pill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.6) 48%, rgba(255, 238, 214, 0.35) 52%, transparent 70%);
+  transform: translateX(-120%);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .pill:hover::after, .pill:focus-visible::after { transform: translateX(120%); transition: transform 900ms var(--ease); }
+}
+.pill-icon { background: rgba(26, 26, 26, 0.08); }
+
+/* Cursor dot gets a soft orange halo */
+.cursor-dot {
+  background: var(--signal);
+  mix-blend-mode: normal;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--signal) 18%, transparent), 0 0 22px 4px color-mix(in srgb, var(--signal) 40%, transparent);
+}
+
+/* Chips: glass pills */
+.chip { background: var(--glass); border-color: var(--hairline); }
+.chip:hover { background: color-mix(in srgb, var(--text) 8%, transparent); }

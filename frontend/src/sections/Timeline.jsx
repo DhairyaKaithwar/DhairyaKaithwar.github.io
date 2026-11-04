@@ -3,6 +3,7 @@ import { Placeholder } from "@/components/Placeholder";
 import { YearRoller } from "@/components/YearRoller";
 import { timeline } from "@/content";
 import { Num } from "@/components/Num";
+import { SectionIndex } from "@/components/SectionIndex";
 import { gsap, ScrollTrigger, EASE, MQ } from "@/lib/motion";
 
 const N = timeline.length;
@@ -133,8 +134,8 @@ export const Timeline = () => {
     <section id="timeline" ref={section} data-testid="timeline-section" className={`timeline ${pinned ? "is-pinned" : ""}`}>
       <div className="timeline-inner">
         <div className="timeline-left">
-          <span data-reveal className="label-chip" data-testid="timeline-label">My story</span>
-          <h2 className="section-title timeline-heading mt-6">Let's go back in time</h2>
+          <SectionIndex n="01" label="My story" testId="timeline-label" />
+          <h2 className="section-title timeline-heading mt-6">Let's go back in <em>time</em></h2>
           <div className="timeline-year-box">
             <div ref={roller}>
               <YearRoller digits={cur.digits} scrubbed={pinned} />

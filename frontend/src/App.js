@@ -10,6 +10,7 @@ const StoryRoute = () => <Story key={useParams().id} />;
 import { Nav } from "@/components/Nav";
 import { ThemeCord } from "@/components/ThemeCord";
 import { Cursor } from "@/components/Cursor";
+import { BlueprintGrid } from "@/components/BlueprintGrid";
 import { PageTransitions } from "@/components/PageTransitions";
 import { useSmoothScroll } from "@/lib/smoothScroll";
 
@@ -17,6 +18,7 @@ function App() {
   useSmoothScroll();
   return (
     <BrowserRouter>
+      <BlueprintGrid />
       <div className="grain" aria-hidden="true" />
       <Nav />
       <ThemeCord />

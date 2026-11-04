@@ -1,28 +1,50 @@
 :root {
+  /* Warm Futurism tokens. Daylight (light) is the alternate theme. */
   --bg: #FFFFEB;
-  --card: #E4E4D0;
+  --panel: #F4F4DE;
+  --glass: rgba(26, 26, 26, 0.03);
+  --hairline: rgba(26, 26, 26, 0.12);
   --text: #1A1A1A;
   --muted: #666666;
-  --shell: rgba(26, 26, 26, 0.05);
-  --line: rgba(26, 26, 26, 0.12);
+  --signal: #E8892A;
+  --fail: #E5502F;
+  --fix: #1FA872;
+  --act: #F0D7FF;
+  --act-hover: #E8C6FF;
+  --deep: #034F46;
+  --grid-line: rgba(26, 26, 26, 0.05);
+  --grid-hot: rgba(26, 26, 26, 0.16);
   --overlay: rgba(255, 255, 235, 0.92);
-  --lavender: #F0D7FF;
-  --green: #034F46;
+
+  /* Aliases so existing components keep working while they are migrated */
+  --card: var(--panel);
+  --line: var(--hairline);
+  --shell: var(--glass);
+  --lavender: var(--act);
+  --green: var(--deep);
+  --accent: var(--signal);
   --cream: #FFFFEB;
-  --accent: #FFA946;
+
   --page-width: 1280px;
   --text-width: 720px;
   --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  color-scheme: light;
 }
 
 .dark {
-  --bg: #141412;
-  --card: #22221F;
+  --bg: #0E0E0D;
+  --panel: #181716;
+  --glass: rgba(255, 255, 235, 0.04);
+  --hairline: rgba(255, 255, 235, 0.12);
   --text: #FFFFEB;
   --muted: #A8A89A;
-  --shell: rgba(255, 255, 235, 0.05);
-  --line: rgba(255, 255, 235, 0.12);
-  --overlay: rgba(20, 20, 18, 0.92);
+  --signal: #FFA946;
+  --fail: #FE6042;
+  --fix: #2CCB8C;
+  --grid-line: rgba(255, 255, 235, 0.045);
+  --grid-hot: rgba(255, 255, 235, 0.2);
+  --overlay: rgba(14, 14, 13, 0.92);
+  color-scheme: dark;
 }
 
 body {
@@ -245,7 +267,7 @@ h1, h2, h3 {
   transition: background-color 300ms var(--ease);
 }
 
-.pill:hover { background: #E8C6FF; }
+.pill:hover { background: var(--act-hover); }
 
 .pill-icon {
   display: flex;

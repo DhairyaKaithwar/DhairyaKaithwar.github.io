@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { ArrowUp } from "@phosphor-icons/react";
 import { PillButton } from "@/components/Soft";
 import { Odometer } from "@/components/Odometer";
+import { SectionIndex } from "@/components/SectionIndex";
 import { gsap, SplitText, EASE, DUR, MQ, prefersReduced } from "@/lib/motion";
 import { SkillRows } from "@/components/SkillRows";
 import { achievementTiles, links, contact } from "@/content";
@@ -46,7 +47,8 @@ export const Achievements = () => {
 
   return (
     <section id="achievements" data-testid="achievements-section" className="section">
-      <h2 className="section-title">Achievements</h2>
+      <SectionIndex n="04" label="Achievements" />
+      <h2 className="section-title mt-6">Achievements</h2>
       <div ref={grid} className="stat-grid" data-testid="achievements-list">
         {achievementTiles.map((t, i) => (
           <div key={t.caption} className="stat-tile" data-testid={`achievement-tile-${i + 1}`}>
@@ -68,6 +70,8 @@ const toTop = () => {
   else window.scrollTo({ top: 0, behavior: prefersReduced() ? "auto" : "smooth" });
 };
 
+const [statementA, statementB] = contact.statement.split("reliable");
+
 export const Contact = () => {
   const root = useRef(null);
 
@@ -88,8 +92,8 @@ export const Contact = () => {
 
   return (
     <section ref={root} id="contact" data-testid="contact-section" className="section contact">
-      <span data-reveal className="label-chip">Contact</span>
-      <h2 className="contact-statement" data-testid="contact-statement">{contact.statement}</h2>
+      <SectionIndex n="05" label="Contact" />
+      <h2 className="contact-statement" data-testid="contact-statement">{statementA}<em>reliable</em>{statementB}</h2>
       <div data-reveal className="mt-12 flex flex-wrap gap-3">
         <PillButton href={links.email} label="Email" testId="contact-email-btn" />
         <PillButton href={links.linkedin} label="LinkedIn" external testId="contact-linkedin-btn" />
