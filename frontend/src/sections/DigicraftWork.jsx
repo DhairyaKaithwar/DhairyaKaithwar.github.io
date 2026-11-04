@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { gsap, EASE, DUR, STAGGER, MQ } from "@/lib/motion";
-import { digicraft, digicraftAlso } from "@/content";
+import { AppWindow, Rocket, UsersThree, ShieldCheck } from "@phosphor-icons/react";
+import { digicraft } from "@/content";
 import { SectionIndex } from "@/components/SectionIndex";
 import { Crosshairs } from "@/components/BlueprintGrid";
 import { DC1 } from "@/components/viz/DC1";
@@ -12,6 +13,13 @@ import { DC5 } from "@/components/viz/DC5";
 const TITLE = { __html: "Work at <em>Digicraft</em>" };
 const TONES = ["act", "cream", "fix", "signal", "fail"]; // 01 lavender, 02 cream, 03 mint, 04 orange, 05 coral
 const VIZ = [DC1, DC2, DC3, DC4, DC5];
+// "Beyond the five": smaller things that sit around the main tracks.
+const BEYOND = [
+  { Icon: AppWindow, title: "Admin platform", line: "React and TypeScript, schema-driven forms, 3-level RBAC" },
+  { Icon: Rocket, title: "Delivery", line: "Docker, Jenkins CI/CD, Grafana logging" },
+  { Icon: UsersThree, title: "Mentoring", line: "guided 2 interns" },
+  { Icon: ShieldCheck, title: "Security", line: "controls for sensitive investor data" },
+];
 const pad = (n) => String(n).padStart(2, "0");
 
 export const DigicraftWork = () => {
@@ -23,8 +31,9 @@ export const DigicraftWork = () => {
     const mm = gsap.matchMedia();
     const cards = [...grid.current.children];
     mm.add(MQ.motion, () => {
-      gsap.from(cards, {
-        opacity: 0, y: 44, duration: DUR.slow, ease: EASE, stagger: STAGGER.loose,
+      // fromTo with explicit end values: StrictMode re-runs this effect, and from() would then read the start state as its end.
+      gsap.fromTo(cards, { opacity: 0, y: 44 }, {
+        opacity: 1, y: 0, duration: DUR.slow, ease: EASE, stagger: STAGGER.loose,
         scrollTrigger: { trigger: grid.current, start: "top 85%", once: true },
       });
     });
@@ -80,10 +89,18 @@ export const DigicraftWork = () => {
             );
           })}
         </div>
-        <div className="dc-also">
-          <span className="mono dc-also-label">Also</span>
-          <ul className="dc-chips">
-            {digicraftAlso.map((a) => <li key={a} className="chip">{a}</li>)}
+        <div className="dc-beyond" data-testid="digicraft-beyond">
+          <span className="mono dc-beyond-label">Beyond the five</span>
+          <ul className="dc-beyond-grid">
+            {BEYOND.map(({ Icon, title, line }) => (
+              <li key={title} className="dc-beyond-tile">
+                <span className="dc-beyond-icon" aria-hidden="true"><Icon size={22} weight="light" /></span>
+                <div>
+                  <h3 className="dc-beyond-title">{title}</h3>
+                  <p className="dc-beyond-line">{line}</p>
+                </div>
+              </li>
+            ))}
           </ul>
         </div>
       </div>

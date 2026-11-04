@@ -28,8 +28,8 @@ export const Contact = () => {
     mm.add(MQ.motion, () => {
       const h = root.current.querySelector(".contact-statement");
       const split = SplitText.create(h, { type: "words", mask: "words" });
-      gsap.from(split.words, {
-        yPercent: 115, duration: 1, ease: EASE, stagger: 0.09, onComplete: () => split.revert(),
+      gsap.fromTo(split.words, { yPercent: 115 }, {
+        yPercent: 0, duration: 1, ease: EASE, stagger: 0.09, onComplete: () => split.revert(),
         scrollTrigger: { trigger: h, start: "top 82%", once: true },
       });
       return () => split.revert();

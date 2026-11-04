@@ -120,10 +120,3 @@ export const digicraft = [
     link: { label: "Read Exhibit 04 \u2192", href: "/museum-of-failures/4" },
   },
 ];
-
-export const digicraftAlso = [
-  "React/TypeScript admin platform with schema-driven forms and 3-level RBAC",
-  "Docker, Jenkins CI/CD, Grafana logging",
-  "Mentored 2 interns",
-  "Security for sensitive investor data",
-];

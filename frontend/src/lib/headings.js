@@ -12,8 +12,8 @@ export const useHeadingReveals = (ref) => {
           mask: "lines",
           autoSplit: true,
           onSplit: (self) =>
-            gsap.from(self.lines, {
-              yPercent: 110,
+            gsap.fromTo(self.lines, { yPercent: 110 }, {
+              yPercent: 0,
               duration: 1,
               ease: EASE,
               stagger: 0.1,
