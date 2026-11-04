@@ -1,6 +1,6 @@
-import { useEffect, useRef } from "react";
-import { gsap, MQ } from "@/lib/motion";
-import { createGL, NOISE } from "@/lib/gl";
+import { useRef } from "react";
+import { NOISE } from "@/lib/gl";
+import { useGLField } from "@/components/useGLField";
 
 // Slow grain-gradient field: deep warm black with faint orange and lavender drifts. Written by hand.
 const FRAG = `
@@ -33,55 +33,10 @@ const isDark = () => (document.documentElement.classList.contains("dark") ? 1 : 
 
 export const GrainField = () => {
   const canvas = useRef(null);
-
-  useEffect(() => {
-    const el = canvas.current;
-    const wrap = el.parentElement;
-    const mm = gsap.matchMedia();
-    let cleanup = () => {};
-    mm.add({ still: MQ.reduced, live: MQ.motion }, (ctx) => {
-      const still = ctx.conditions.still;
-      const g = createGL(el, FRAG);
-      if (!g) {
-        wrap.classList.add("no-gl");
-        return;
-      }
-      wrap.classList.remove("no-gl");
-      const render = (t) => g.draw({ uT: t, uDark: isDark() });
-      const fit = () => { g.resize(0.5, 1.5); render(gsap.ticker.time + 7); };
-      fit();
-      const ro = new ResizeObserver(fit);
-      ro.observe(el);
-      const onTheme = () => render(gsap.ticker.time + 7);
-      window.addEventListener("themechange", onTheme);
-
-      let visible = true;
-      let last = 0;
-      const tick = (time) => {
-        if (!visible || time - last < 0.08) return;
-        last = time;
-        render(time + 7);
-      };
-      let io;
-      if (!still) {
-        io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
-        io.observe(wrap);
-        gsap.ticker.add(tick);
-      }
-      cleanup = () => {
-        gsap.ticker.remove(tick);
-        io?.disconnect();
-        ro.disconnect();
-        window.removeEventListener("themechange", onTheme);
-        g.dispose();
-      };
-      return cleanup;
-    });
-    return () => { mm.revert(); cleanup(); };
-  }, []);
-
+  const wrap = useRef(null);
+  useGLField(canvas, wrap, FRAG, { scale: 0.5, fps: 12, offset: 7, uniforms: () => ({ uDark: isDark() }) });
   return (
-    <div className="hero-field" aria-hidden="true">
+    <div ref={wrap} className="hero-field" aria-hidden="true">
       <canvas ref={canvas} />
     </div>
   );

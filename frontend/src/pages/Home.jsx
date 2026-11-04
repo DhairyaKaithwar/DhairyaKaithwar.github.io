@@ -7,6 +7,7 @@ import { Intro } from "@/components/Intro";
 import { Timeline } from "@/sections/Timeline";
 import { MuseumWall } from "@/sections/MuseumWall";
 import { Skills, Achievements, Contact } from "@/sections/Closing";
+import { Footer } from "@/components/Footer";
 
 const INTRO_KEY = "introSeen";
 const skipIntro = () => {
@@ -36,6 +37,7 @@ export default function Home() {
       <Skills />
       <Achievements />
       <Contact />
+      <Footer />
     </main>
   );
 }

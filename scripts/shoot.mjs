@@ -112,7 +112,7 @@ async function runConfig({ w, h, theme, reduced }) {
       }
     }
 
-    for (const [name, sel] of [["04-skills", "#skills"], ["05-achievements", "#achievements"], ["06-contact", "#contact"]]) {
+    for (const [name, sel] of [["04-skills", "#skills"], ["05-achievements", "#achievements"], ["06-contact", "#contact"], ["07-footer", ".site-footer"]]) {
       if (!want(name.slice(3))) continue;
       const top = await absTop(page, sel);
       if (top == null) continue;

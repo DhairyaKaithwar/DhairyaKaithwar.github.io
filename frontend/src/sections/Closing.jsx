@@ -3,6 +3,8 @@ import { ArrowUp } from "@phosphor-icons/react";
 import { PillButton } from "@/components/Soft";
 import { Odometer } from "@/components/Odometer";
 import { SectionIndex } from "@/components/SectionIndex";
+import { LightField } from "@/components/LightField";
+import { Crosshairs } from "@/components/BlueprintGrid";
 import { gsap, SplitText, EASE, DUR, MQ, prefersReduced } from "@/lib/motion";
 import { SkillRows } from "@/components/SkillRows";
 import { achievementTiles, links, contact } from "@/content";
@@ -119,14 +121,20 @@ export const Contact = () => {
   }, []);
 
   return (
-    <section ref={root} id="contact" data-testid="contact-section" className="section contact">
-      <SectionIndex n="05" label="Contact" />
-      <h2 className="contact-statement" data-testid="contact-statement">{statementA}<em>reliable</em>{statementB}</h2>
-      <div data-reveal className="mt-12 flex flex-wrap gap-3">
-        <PillButton href={links.email} label="Email" testId="contact-email-btn" />
-        <PillButton href={links.linkedin} label="LinkedIn" external testId="contact-linkedin-btn" />
+    <section ref={root} id="contact" data-testid="contact-section" className="contact-wrap">
+      <div className="panel contact-band">
+        <LightField />
+        <Crosshairs />
+        <div className="contact-inner">
+          <SectionIndex n="05" label="Contact" />
+          <h2 className="contact-statement" data-testid="contact-statement">{statementA}<em>reliable</em>{statementB}</h2>
+          <div data-reveal className="mt-12 flex flex-wrap justify-center gap-3">
+            <PillButton href={links.email} label="Email" testId="contact-email-btn" />
+            <PillButton href={links.linkedin} label="LinkedIn" external testId="contact-linkedin-btn" />
+          </div>
+        </div>
       </div>
-      <div data-reveal className="mt-24">
+      <div data-reveal className="back-top-row">
         <button type="button" onClick={toTop} className="back-top" data-testid="contact-back-to-top">
           <span className="pill-label">
             <span>Back to top</span>
