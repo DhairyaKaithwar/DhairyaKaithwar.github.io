@@ -325,3 +325,10 @@ body { font-size: 17px; }
   text-transform: uppercase;
   color: var(--accent);
 }
+
+/* Phones: the door is taller than the screen, so its number and title sit just under the
+   arch instead of at the bottom; visitors see what the door is before it opens. */
+@media (max-width: 767px) {
+  .door-leaf { justify-content: flex-start; padding-top: 136px; }
+  .door-knob { top: 62%; }
+}

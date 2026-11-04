@@ -84,7 +84,7 @@ const useStackedDoors = (panel, mode, setOpened) => {
         setOpened((o) => o.map((v, k) => v || k === i));
         io.unobserve(target);
       });
-    }, { threshold: 0.55 });
+    }, { threshold: 0.4 });
     doors.forEach((d) => io.observe(d));
     return () => io.disconnect();
   }, [panel, mode, setOpened]);
