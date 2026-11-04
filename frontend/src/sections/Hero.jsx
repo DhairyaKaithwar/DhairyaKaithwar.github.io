@@ -1,9 +1,9 @@
-import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
+import { useLayoutEffect, useRef } from "react";
 import { PillButton } from "@/components/Soft";
 import { Halftone } from "@/components/Halftone";
 import { RoleFlip } from "@/components/RoleFlip";
 import { hero, links, roles } from "@/content";
+import { gsap, SplitText, EASE, DUR, STAGGER, MQ } from "@/lib/motion";
 
 const buttons = [
   { label: "Resume", id: "resume", href: links.resume, external: true },
@@ -12,15 +12,51 @@ const buttons = [
   { label: "Email", id: "email", href: links.email },
 ];
 
-export const Hero = ({ ready }) => {
+// Greeting words rise first, then the role card, lead, subline and buttons follow.
+// The greeting is readable within ~1s of the intro ending.
+const useHeroReveal = (ref, ready) => {
+  useLayoutEffect(() => {
+    if (!ready) return;
+    const mm = gsap.matchMedia();
+    mm.add(MQ.motion, () => {
+      const q = gsap.utils.selector(ref.current);
+      const split = SplitText.create(q(".hero-greet-text")[0], { type: "words", mask: "words" });
+      const tl = gsap.timeline({ defaults: { ease: EASE } });
+      tl.from(split.words, { yPercent: 110, duration: 0.7, stagger: 0.05 }, 0)
+        .from(q(".role-wrap"), { opacity: 0, y: 14, duration: 0.6 }, 0.3)
+        .from(q(".hero-in"), { opacity: 0, y: 18, duration: DUR.reveal * 0.8, stagger: STAGGER.tight }, 0.4);
+      return () => { split.revert(); };
+    });
+    return () => mm.revert();
+  }, [ref, ready]);
+};
+
+// Portrait and the faint "Portfolio." word drift at different speeds; the copy fades as the timeline arrives.
+const useHeroScroll = (ref) => {
+  useLayoutEffect(() => {
+    const mm = gsap.matchMedia();
+    mm.add(MQ.motion, () => {
+      const q = gsap.utils.selector(ref.current);
+      const scrub = { trigger: ref.current, start: "top top", end: "bottom top", scrub: true };
+      gsap.to(q(".halftone"), { yPercent: 10, ease: "none", scrollTrigger: scrub });
+      gsap.to(q(".hero-word"), { yPercent: -22, ease: "none", scrollTrigger: scrub });
+      gsap.to(q(".hero-inner"), {
+        opacity: 0, y: -40, ease: "none",
+        scrollTrigger: { trigger: ref.current, start: "30% top", end: "bottom top", scrub: true },
+      });
+      gsap.fromTo(q(".scroll-cue"), { opacity: 1 }, {
+        opacity: 0, ease: "none",
+        scrollTrigger: { trigger: ref.current, start: "top top", end: "12% top", scrub: true },
+      });
+    });
+    return () => mm.revert();
+  }, [ref]);
+};
+
+export const Hero = ({ ready, portrait }) => {
   const ref = useRef(null);
-  useEffect(() => {
-    if (!ready || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const ctx = gsap.context(() => {
-      gsap.from(".hero-in", { y: 24, opacity: 0, duration: 0.9, ease: "soft", stagger: 0.08, delay: 0.2 });
-    }, ref);
-    return () => ctx.revert();
-  }, [ready]);
+  useHeroReveal(ref, ready);
+  useHeroScroll(ref);
 
   return (
     <section ref={ref} data-testid="hero-section" className={`hero ${ready ? "is-ready" : ""}`}>
@@ -28,12 +64,12 @@ export const Hero = ({ ready }) => {
         <span data-hero-title data-testid="hero-title" className="hero-word" aria-hidden="true" style={{ visibility: ready ? "visible" : "hidden" }}>
           Portfolio<span className="title-dot" />
         </span>
-        <Halftone play={ready} />
+        <Halftone play={portrait ?? ready} />
       </div>
       <div className="hero-inner">
         <div className="hero-copy">
-          <h1 className="hero-greeting hero-in" data-testid="hero-greeting">
-            Hi, I'm Dhairya. I am a
+          <h1 className="hero-greeting" data-testid="hero-greeting">
+            <span className="hero-greet-text">Hi, I'm Dhairya. I am a</span>
             <span className="sr-only"> {roles.join(", ")}</span>
             <RoleFlip roles={roles} />
           </h1>
@@ -41,11 +77,12 @@ export const Hero = ({ ready }) => {
           <p data-testid="hero-subline" className="hero-in secondary mt-4">{hero.subline}</p>
           <div className="hero-in mt-10 flex flex-wrap gap-3">
             {buttons.map((b) => (
-              <PillButton key={b.id} href={b.href} label={b.label} external={b.external} testId={`hero-${b.id}-btn`} />
+              <PillButton key={b.id} href={b.href} label={b.label} external={b.external} testId={`hero-${b.id}-btn`} magnetic />
             ))}
           </div>
         </div>
       </div>
+      <div className="scroll-cue" aria-hidden="true"><span /></div>
     </section>
   );
 };

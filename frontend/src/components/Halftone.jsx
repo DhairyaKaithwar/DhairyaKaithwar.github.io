@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
+import { gsap, isFinePointer, prefersReduced } from "@/lib/motion";
 
 const SRC = "/portrait.webp";
 const FOCAL = { x: 0.52, y: 0.5 };
@@ -96,8 +96,8 @@ export const Halftone = ({ play }) => {
       for (const dt of st.dots) {
         const t = Math.min(1, Math.max(0, (st.p - dt.d) / 0.48));
         const e = 1 - Math.pow(1 - t, 4);
-        const x = dt.ox + (dt.x - dt.ox) * e;
-        const y = dt.oy + (dt.y - dt.oy) * e;
+        const x = dt.ox + (dt.x - dt.ox) * e + (dt.dx || 0);
+        const y = dt.oy + (dt.y - dt.oy) * e + (dt.dy || 0);
         const rr = 0.55 + (dt.r - 0.55) * e;
         if (rr < 0.3) continue;
         ctx.moveTo(x + rr, y);
@@ -134,6 +134,65 @@ export const Halftone = ({ play }) => {
     };
   }, []);
 
+  // Dots gently push away from the cursor and settle back. Desktop only; the loop runs only while
+  // the pointer is moving or dots are still settling.
+  useEffect(() => {
+    if (prefersReduced() || !isFinePointer()) return;
+    const st = s.current;
+    const canvas = ref.current;
+    const R = 96;
+    const STRENGTH = 26;
+    const ptr = { x: -9999, y: -9999, idle: 0 };
+    let running = false;
+    const tick = () => {
+      const rect = canvas.getBoundingClientRect();
+      const px = ptr.x - rect.left;
+      const py = ptr.y - rect.top;
+      let moving = false;
+      for (const dt of st.dots) {
+        let tx = 0;
+        let ty = 0;
+        const ddx = dt.x - px;
+        const ddy = dt.y - py;
+        const d2 = ddx * ddx + ddy * ddy;
+        if (d2 < R * R && d2 > 0.01) {
+          const d = Math.sqrt(d2);
+          const f = (1 - d / R) ** 2 * STRENGTH;
+          tx = (ddx / d) * f;
+          ty = (ddy / d) * f;
+        }
+        const ax = (dt.dx || 0) + (tx - (dt.dx || 0)) * 0.14;
+        const ay = (dt.dy || 0) + (ty - (dt.dy || 0)) * 0.14;
+        dt.dx = Math.abs(ax) < 0.02 && tx === 0 ? 0 : ax;
+        dt.dy = Math.abs(ay) < 0.02 && ty === 0 ? 0 : ay;
+        if (dt.dx || dt.dy) moving = true;
+      }
+      st.draw();
+      ptr.idle += 1;
+      if (!moving && ptr.idle > 2) {
+        running = false;
+        gsap.ticker.remove(tick);
+      }
+    };
+    const onMove = (e) => {
+      if (!st.played || st.p < 1) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+      ptr.x = e.clientX;
+      ptr.y = e.clientY;
+      ptr.idle = 0;
+      if (!running) {
+        running = true;
+        gsap.ticker.add(tick);
+      }
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      if (running) gsap.ticker.remove(tick);
+    };
+  }, []);
+
   useEffect(() => {
     if (!play) return;
     const st = s.current;
@@ -144,7 +203,7 @@ export const Halftone = ({ play }) => {
         st.p = 1;
         return st.draw();
       }
-      gsap.fromTo(st, { p: 0 }, { p: 1, duration: 2.6, ease: "none", onUpdate: st.draw });
+      gsap.fromTo(st, { p: 0 }, { p: 1, duration: 1.4, ease: "none", onUpdate: st.draw });
     };
     if (st.img) st.start();
   }, [play]);

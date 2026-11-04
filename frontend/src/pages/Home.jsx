@@ -15,6 +15,8 @@ const skipIntro = () => {
 export default function Home() {
   const ref = useRef(null);
   const [ready, setReady] = useState(skipIntro);
+  const [portrait, setPortrait] = useState(skipIntro);
+  const onWipe = useCallback(() => setPortrait(true), []);
   const onIntroDone = useCallback(() => {
     try { sessionStorage.setItem(INTRO_KEY, "1"); } catch (e) { /* storage unavailable */ }
     setReady(true);
@@ -23,8 +25,8 @@ export default function Home() {
   useCountUp(ref);
   return (
     <main ref={ref} data-testid="home-page">
-      {!ready && <Intro onDone={onIntroDone} />}
-      <Hero ready={ready} />
+      {!ready && <Intro onDone={onIntroDone} onWipe={onWipe} />}
+      <Hero ready={ready} portrait={portrait} />
       <Timeline />
       <MuseumOfFailures />
       <Skills />

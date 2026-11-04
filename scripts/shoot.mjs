@@ -69,7 +69,7 @@ async function runConfig({ w, h, theme, reduced }) {
   await wait(introRun ? 0 : 2500);
 
   if (introRun) {
-    for (const t of [500, 1500, 3000, 4500, 6500, 9000]) {
+    for (const t of opt("times", "500,1500,3000,4500,6500,9000").split(",").map(Number)) {
       await wait(t - (shot.last || 0));
       shot.last = t;
       await shot(`intro-${String(t).padStart(5, "0")}ms`);

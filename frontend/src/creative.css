@@ -378,3 +378,60 @@ body { font-size: 17px; }
   .door-leaf { justify-content: flex-start; padding-top: 136px; }
   .door-knob { top: 62%; }
 }
+
+/* ---- Hero motion pass ---- */
+.hero:not(.is-ready) .hero-greeting { opacity: 0; }
+.hero-visual { will-change: auto; }
+.hero-visual .halftone, .hero-word { will-change: transform; }
+
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  z-index: 3;
+  width: 22px;
+  height: 44px;
+  margin-left: -11px;
+  pointer-events: none;
+}
+.scroll-cue::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--text) 38%, transparent);
+}
+.scroll-cue span {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: cue-drop 1.8s var(--ease) infinite;
+}
+@keyframes cue-drop {
+  0% { transform: translateY(0); opacity: 0; }
+  25% { opacity: 1; }
+  80% { transform: translateY(18px); opacity: 0; }
+  100% { transform: translateY(18px); opacity: 0; }
+}
+.hero:not(.is-ready) .scroll-cue { opacity: 0; }
+
+/* Button text-roll hover: label slides up, a copy slides in from below */
+.pill-label { position: relative; display: inline-block; overflow: hidden; line-height: 1.35; }
+.pill-label > span:first-child { display: block; }
+.pill-label > span:last-child { position: absolute; left: 0; top: 0; display: block; transform: translateY(110%); }
+.pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .pill-label > span { transition: transform 250ms var(--ease); }
+  .pill:hover .pill-label > span:first-child,
+  .pill:focus-visible .pill-label > span:first-child { transform: translateY(-110%); }
+  .pill:hover .pill-label > span:last-child,
+  .pill:focus-visible .pill-label > span:last-child { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue span { animation: none; opacity: 1; }
+}

@@ -28,7 +28,7 @@ const flipTo = (row) => {
   };
 };
 
-const buildTimeline = (el, finish) => {
+const buildTimeline = (el, finish, onWipe) => {
   const q = gsap.utils.selector(el);
   const letters = q(".intro-letter");
   const [pill, row, dot] = [q(".intro-pill")[0], q(".intro-word")[0], q(".intro-dot")[0]];
@@ -62,6 +62,7 @@ const buildTimeline = (el, finish) => {
     t.fromTo(l, { y: -10, opacity: 0.4 }, { y: 0, opacity: 1, duration: 0.3, ease: "soft", immediateRender: false }, at);
   });
 
+  t.call(() => onWipe?.(), null, T.settle);
   t.to(q(".intro-skip")[0], { opacity: 0, duration: 0.3 }, T.settle);
   t.to(q(".intro-bg")[0], { clipPath: "inset(0% 0% 100% 0%)", duration: 0.95, ease: "soft" }, T.settle);
   t.to(row, {
@@ -71,7 +72,7 @@ const buildTimeline = (el, finish) => {
   return t;
 };
 
-export const Intro = ({ onDone }) => {
+export const Intro = ({ onDone, onWipe }) => {
   const root = useRef(null);
   const tl = useRef(null);
   const done = useRef(false);
@@ -93,7 +94,7 @@ export const Intro = ({ onDone }) => {
     const fonts = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]);
     fonts.then(() => {
       if (cancelled) return;
-      ctx = gsap.context(() => { tl.current = buildTimeline(root.current, finish); }, root);
+      ctx = gsap.context(() => { tl.current = buildTimeline(root.current, finish, onWipe); }, root);
     });
     return () => {
       cancelled = true;
@@ -103,7 +104,7 @@ export const Intro = ({ onDone }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const skip = () => (tl.current ? tl.current.progress(1) : finish());
+  const skip = () => { onWipe?.(); return tl.current ? tl.current.progress(1) : finish(); };
 
   return (
     <div ref={root} data-testid="intro-overlay" className="intro">
