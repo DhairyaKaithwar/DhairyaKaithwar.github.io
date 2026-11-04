@@ -47,6 +47,16 @@ export const fastScroll = () => Math.abs(window.__lenis?.velocity || 0) > 120 ||
 
 const GLYPHS = "01+/<>_";
 
+// Every running decode registers here so a theme switch, a reduced-motion change or a hidden tab can
+// settle them all on their final text at once.
+const active = new Set();
+export const settleDecodes = () => { [...active].forEach((d) => d.kill()); };
+if (typeof window !== "undefined") {
+  window.addEventListener("themechange", settleDecodes);
+  document.addEventListener("visibilitychange", settleDecodes);
+  window.matchMedia(MQ.reduced).addEventListener("change", settleDecodes);
+}
+
 // Decode `el`'s text into `finalText` over ~0.6s. It only ever writes the element's own text node (never
 // replaces it), so React keeps owning the DOM, and it ALWAYS leaves the final text behind: on completion,
 // on kill, and immediately when reduced motion or a fast scroll is in play.
@@ -63,6 +73,8 @@ export const decode = (el, finalText, { duration = 0.6, delay = 0 } = {}) => {
     return { kill: settle };
   }
   const state = { p: 0 };
+  let handle;
+  const finish = () => { active.delete(handle); settle(); };
   const tween = gsap.to(state, {
     p: 1, duration, delay, ease: "none",
     onUpdate: () => {
@@ -74,10 +86,12 @@ export const decode = (el, finalText, { duration = 0.6, delay = 0 } = {}) => {
       }
       node.nodeValue = out;
     },
-    onComplete: settle,
-    onInterrupt: settle,
+    onComplete: finish,
+    onInterrupt: finish,
   });
-  return { kill: () => { tween.kill(); settle(); } };
+  handle = { kill: () => { tween.kill(); finish(); } };
+  active.add(handle);
+  return handle;
 };
 
 export { gsap, ScrollTrigger, SplitText, Flip, Observer };
