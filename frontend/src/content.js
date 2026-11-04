@@ -10,7 +10,7 @@ export const timeline = [
     range: "July 2025 – present",
     entry: "SDE 1, Digicraft.AI",
     meta: "Software Development Engineer 1, Digicraft.AI, New Delhi (July 2025 – present)",
-    details: ["Five tracks of work, shown in the next section."],
+    details: [],
   },
   {
     year: "2025",
@@ -36,7 +36,6 @@ export const timeline = [
     range: "2020–2023",
     entry: "BSc Mathematics, CSJM University, Kanpur (2020–2023)",
     details: [],
-    placeholder: "start of the timeline line, in your own words",
   },
 ];
 

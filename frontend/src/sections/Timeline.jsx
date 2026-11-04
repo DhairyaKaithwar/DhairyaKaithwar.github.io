@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { Placeholder } from "@/components/Placeholder";
 import { YearRoller } from "@/components/YearRoller";
 import { timeline } from "@/content";
 import { Num } from "@/components/Num";
@@ -80,6 +79,8 @@ const usePinnedTimeline = (refs, setActive, setPinned) => {
 
       setPinned(true);
       measure();
+      // Card heights change once fonts load; re-measure so the dot and centring stay exact.
+      document.fonts?.ready.then(() => ScrollTrigger.refresh());
       const st = ScrollTrigger.create({
         trigger: section.current,
         pin: true,
@@ -112,7 +113,6 @@ const Entry = ({ t, i, active }) => (
           {t.details.map((d) => <li key={d}><Num text={d} /></li>)}
         </ul>
       )}
-      {t.placeholder && <p className="mt-4"><Placeholder>{t.placeholder}</Placeholder></p>}
     </div>
   </li>
 );
