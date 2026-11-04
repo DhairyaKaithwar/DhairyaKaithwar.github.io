@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { gsap, MQ } from "@/lib/motion";
 
-const TARGETS = "a, button, [role='button'], .door-leaf, .chip-btn, .stat-tile";
+const TARGETS = "a, button, [role='button'], .exhibit-toggle, .exhibit-jump, .chip-btn, .stat-tile";
 
 // A small follower dot (desktop, fine pointer, motion allowed). It grows over links and doors.
 export const Cursor = () => {
@@ -26,7 +26,7 @@ export const Cursor = () => {
       };
       const over = (e) => {
         const t = e.target.closest?.(TARGETS);
-        const door = t && t.classList.contains("door-leaf");
+        const door = false;
         gsap.to(el, { scale: t ? (door ? 4.2 : 2.6) : 1, duration: 0.3, ease: "power3.out", overwrite: "auto" });
       };
       const leave = () => { shown = false; gsap.to(el, { opacity: 0, duration: 0.2 }); };

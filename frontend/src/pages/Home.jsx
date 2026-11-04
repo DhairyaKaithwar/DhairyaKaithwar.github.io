@@ -5,7 +5,7 @@ import { useScrambleLabels } from "@/lib/scramble";
 import { Hero } from "@/sections/Hero";
 import { Intro } from "@/components/Intro";
 import { Timeline } from "@/sections/Timeline";
-import { MuseumOfFailures } from "@/sections/MuseumOfFailures";
+import { MuseumWall } from "@/sections/MuseumWall";
 import { Skills, Achievements, Contact } from "@/sections/Closing";
 
 const INTRO_KEY = "introSeen";
@@ -32,7 +32,7 @@ export default function Home() {
       {!ready && <Intro onDone={onIntroDone} onWipe={onWipe} />}
       <Hero ready={ready} portrait={portrait} />
       <Timeline />
-      <MuseumOfFailures />
+      <MuseumWall />
       <Skills />
       <Achievements />
       <Contact />

@@ -95,17 +95,18 @@ async function runConfig({ w, h, theme, reduced }) {
       if (top != null) {
         const pinned = !reduced && w >= 1024;
         if (pinned) {
-          for (const p of [0.02, 0.15, 0.4, 0.65, 0.95]) {
-            await scrollToY(page, top + p * 3.2 * vh, 2300);
-            await shot(`03-museum-p${Math.round(p * 100)}`);
+          // card i is in front at progress 0.06 + 0.88 * i / 3; pin length is 4 * 0.9 * viewport height
+          for (const [label, i] of [["c1", 0], ["mid12", 0.5], ["c2", 1], ["c3", 2], ["c4", 3]]) {
+            await scrollToY(page, top + (0.06 + 0.88 * (i / 3)) * 4 * 0.9 * vh, 2300);
+            await shot(`03-museum-${label}`);
           }
         } else {
-          const doors = await page.$$(".doorway");
+          const cards = await page.$$(".exhibit-card");
           let i = 1;
-          for (const d of doors) {
-            await d.scrollIntoViewIfNeeded();
-            await scrollToY(page, (await d.evaluate((el) => el.getBoundingClientRect().top + window.scrollY)) - vh * 0.1, 1500);
-            await shot(`03-museum-door${i++}`);
+          for (const d of cards) {
+            const y = await d.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+            await scrollToY(page, y - vh * 0.12, 1800);
+            await shot(`03-museum-card${i++}`);
           }
         }
       }

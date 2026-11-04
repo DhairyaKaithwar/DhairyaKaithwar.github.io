@@ -139,184 +139,6 @@ body { font-size: 17px; }
   .timeline.is-pinned .tl-entry > *:not(.tl-dot) { opacity: 1; transition: none; }
 }
 
-/* Museum doors */
-.museum-progress { display: none; }
-.doors { display: flex; flex-direction: column; gap: 20px; margin-top: 48px; }
-
-.doorway {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  border-radius: 160px 160px 20px 20px;
-  background: color-mix(in srgb, var(--green) 62%, #000);
-  perspective: 1600px;
-}
-
-.doorway-light {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 75% 60% at 50% 62%, rgba(255, 169, 70, 0.24), rgba(255, 255, 235, 0.07) 45%, transparent 75%);
-  opacity: 0;
-  transition: opacity 900ms var(--ease);
-}
-
-.doorway.is-open .doorway-light { opacity: 1; }
-
-.plaque { position: relative; padding: 112px 16px 16px; }
-
-.plaque-card {
-  padding: 28px;
-  border-radius: 20px;
-  border: 1px solid var(--line);
-  background: var(--card);
-  color: var(--text);
-}
-
-.plaque-no {
-  display: inline-block;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: #1A1A1A;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.plaque-title { margin-top: 14px; font-size: clamp(1.6rem, 2.2vw, 2.2rem); font-weight: 500; line-height: 1.1; }
-.plaque-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 20px; }
-.plaque-label { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-.plaque-grid dd { font-size: 16px; line-height: 1.5; }
-
-.door-leaf {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-end;
-  gap: 14px;
-  padding: 32px 24px;
-  text-align: left;
-  border-radius: inherit;
-  border: 1px solid var(--line);
-  background: var(--card);
-  color: var(--text);
-  transform-origin: left center;
-  backface-visibility: hidden;
-  transition: background-color 300ms var(--ease);
-}
-
-/* Door reads as an object in both themes: light rim, soft inner shadow, inset panel moldings. */
-.door-leaf {
-  --rim: color-mix(in srgb, var(--text) 26%, transparent);
-  --mold: calc(var(--arch, 160px) - 14px);
-  box-shadow:
-    inset 0 0 0 1px var(--rim),
-    inset 0 -56px 72px -28px rgba(0, 0, 0, 0.3),
-    0 12px 32px -14px rgba(0, 0, 0, 0.55);
-}
-.door-leaf::before,
-.door-leaf::after {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  pointer-events: none;
-}
-.door-leaf::before {
-  inset: 14px;
-  border: 1px solid var(--rim);
-  border-radius: var(--mold) var(--mold) 8px 8px;
-}
-.door-leaf::after {
-  inset: 30px 30px auto;
-  height: 38%;
-  border: 1px solid color-mix(in srgb, var(--text) 16%, transparent);
-  border-radius: calc(var(--mold) - 16px) calc(var(--mold) - 16px) 6px 6px;
-  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.18);
-}
-.door-no, .door-title, .door-knob { position: relative; z-index: 1; }
-.door-knob { position: absolute; }
-
-.door-leaf:hover { background: color-mix(in srgb, var(--card) 94%, #000); }
-.door-leaf:focus-visible { outline: 2px solid var(--accent); outline-offset: -8px; }
-.doorway.is-open .door-leaf { pointer-events: none; }
-
-.door-title { font-family: "EB Garamond", serif; font-size: clamp(1.6rem, 2.4vw, 2.5rem); font-weight: 500; line-height: 1.05; }
-
-/* Brass number plate and knob (palette orange, tinted) */
-.door-no {
-  display: inline-block;
-  padding: 6px 14px;
-  border-radius: 4px;
-  white-space: nowrap;
-  color: #1A1A1A;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 62%, #FFFFEB), var(--accent) 48%, color-mix(in srgb, var(--accent) 72%, #1A1A1A));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 235, 0.7), inset 0 -1px 0 rgba(26, 26, 26, 0.3), 0 2px 5px rgba(0, 0, 0, 0.3);
-}
-.door-knob {
-  position: absolute;
-  right: 18px;
-  top: 56%;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--accent) 55%, #FFFFEB), var(--accent) 55%, color-mix(in srgb, var(--accent) 65%, #1A1A1A));
-  box-shadow: 0 0 0 4px rgba(26, 26, 26, 0.12), 0 3px 6px rgba(0, 0, 0, 0.4);
-}
-
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .museum-panel { height: 100vh; overflow: hidden; }
-  .museum-inner { height: 100%; display: flex; flex-direction: column; justify-content: center; padding-top: 88px; padding-bottom: 24px; }
-  .museum-progress { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; padding-bottom: 12px; }
-  .museum-count { font-size: 13px; letter-spacing: 0.12em; font-variant-numeric: tabular-nums; }
-  .museum-bar { display: block; width: 160px; height: 2px; border-radius: 2px; background: rgba(255, 255, 235, 0.2); overflow: hidden; }
-  .museum-bar-fill { display: block; height: 100%; background: var(--accent); transform-origin: left center; transform: scaleX(0); }
-  .doors {
-    --arch: clamp(72px, 9vw, 160px);
-    flex-direction: row;
-    gap: 16px;
-    height: clamp(440px, calc(100svh - 230px), 680px);
-    margin-top: 24px;
-  }
-  .doorway { flex: 1 1 0; min-width: 0; border-radius: var(--arch) var(--arch) 20px 20px; }
-  .doorway.is-open { flex-grow: 3.2; }
-  /* The plaque never reaches into the arch: its top padding clears the curve at the card's corners. */
-  .plaque {
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: calc((min(100vw, 1280px) - 96px) * 0.516);
-    display: flex;
-    align-items: flex-end;
-    padding: calc(var(--arch) * 0.5 + 8px) 24px 24px;
-  }
-  .plaque-card { width: 100%; max-height: 100%; padding: 28px 32px; }
-  .plaque-grid { grid-template-columns: 1fr 1fr; gap: 16px 28px; }
-  .plaque-grid dd { font-size: 15px; }
-  .door-title { font-size: clamp(1.25rem, 2vw, 1.6rem); }
-}
-
-@media (min-width: 1024px) and (max-height: 860px) and (prefers-reduced-motion: no-preference) {
-  .plaque-card { padding: 20px 24px; }
-  .plaque-title { margin-top: 10px; font-size: clamp(1.4rem, 2vw, 1.9rem); }
-  .plaque-grid { gap: 12px 20px; margin-top: 14px; }
-  .plaque-grid dd { font-size: 14px; line-height: 1.45; }
-  .plaque-card .mt-6 { margin-top: 16px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .door-leaf, .doorway-light { display: none; }
-  .doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
-}
-
 /* Skills: marquee rows */
 .skill-label { font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
 .skill-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
@@ -505,13 +327,6 @@ body { font-size: 17px; }
   color: var(--accent);
 }
 
-/* Phones: the door is taller than the screen, so its number and title sit just under the
-   arch instead of at the bottom; visitors see what the door is before it opens. */
-@media (max-width: 767px) {
-  .door-leaf { justify-content: flex-start; padding-top: 136px; }
-  .door-knob { top: 62%; }
-}
-
 /* ---- Hero motion pass ---- */
 .hero:not(.is-ready) .hero-greeting { opacity: 0; }
 .hero-visual { will-change: auto; }
@@ -567,22 +382,6 @@ body { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .scroll-cue span { animation: none; opacity: 1; }
-}
-
-/* Museum edges: soft fades so the page colour scrubs into the green panel and back out */
-.museum-wrap { position: relative; }
-.museum-fade { position: absolute; left: 0; right: 0; height: min(22vh, 200px); pointer-events: none; z-index: -1; }
-.museum-fade-top {
-  top: calc(min(22vh, 200px) * -1);
-  background: linear-gradient(to bottom, rgba(3, 79, 70, 0), rgba(3, 79, 70, 0.14) 30%, rgba(3, 79, 70, 0.55) 65%, #034F46);
-}
-.museum-fade-bottom {
-  top: 100%;
-  background: linear-gradient(to top, rgba(3, 79, 70, 0), rgba(3, 79, 70, 0.14) 30%, rgba(3, 79, 70, 0.55) 65%, #034F46);
-}
-
-@media (min-width: 1024px) and (max-width: 1279px) {
-  .door-no { padding: 5px 9px; font-size: 10.5px; letter-spacing: 0.1em; }
 }
 
 /* Odometer numbers */
@@ -664,7 +463,7 @@ html.has-cursor-dot, html.has-cursor-dot * { cursor: none !important; }
 /* Mono readout labels: section indices, counters, ranges, field labels */
 .mono,
 .label-chip, .skill-label, .tl-range, .tl-counter, .tl-current-range,
-.museum-count, .plaque-label, .plaque-no, .door-no, .wispr-label {
+.museum-count, .wispr-label {
   font-family: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   font-size: 12px;
   font-weight: 400;
@@ -735,7 +534,7 @@ h1 em, h2 em { font-style: italic; font-weight: 400; }
 
 /* Double-Bezel glass: inner surface is the element, the shell is two rings (outer radius = inner + 6px) */
 .bezel,
-.stat-tile, .role-box, .plaque-card, .wispr-card {
+.stat-tile, .role-box, .wispr-card {
   background: var(--glass);
   border: 0;
   border-radius: 22px;
@@ -757,7 +556,6 @@ h1 em, h2 em { font-style: italic; font-weight: 400; }
   background: var(--signal);
   box-shadow: 0 0 10px var(--signal);
 }
-.plaque-card { background: color-mix(in srgb, var(--bg) 70%, var(--panel)); }
 
 /* Role card in the hero: glass */
 .role-card { background: var(--glass); border-color: var(--hairline); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 12%, transparent); }
@@ -847,3 +645,144 @@ h1 em, h2 em { font-style: italic; font-weight: 400; }
   .timeline.is-pinned .tl-glow { top: 28px; }
 }
 .tl-entry.is-active { outline-color: color-mix(in srgb, var(--signal) 55%, var(--hairline)); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 18%, transparent), 0 0 0 6px var(--glass), 0 0 28px color-mix(in srgb, var(--signal) 10%, transparent); }
+
+/* ======================================================================
+   V2 step 4: Museum exhibit wall
+   ====================================================================== */
+:root { --tone-cream: #B9B99A; --tone-act: #B58BD6; }
+.dark { --tone-cream: #FFFFEB; --tone-act: #F0D7FF; }
+
+.museum-wall { position: relative; padding: 64px 0; }
+.museum-panel {
+  overflow: hidden;
+  padding: 56px 16px 28px;
+  background:
+    repeating-linear-gradient(90deg, var(--grid-line) 0 1px, transparent 1px calc(100% / 12)),
+    repeating-linear-gradient(180deg, var(--grid-line) 0 1px, transparent 1px 120px),
+    var(--panel);
+}
+.museum-top { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.museum-wall .section-title { font-size: clamp(2.25rem, 4.2vw, 4rem); margin: 0; }
+
+.exhibit-stage { position: relative; display: flex; flex-direction: column; gap: 36px; margin: 40px auto 28px; max-width: 520px; }
+
+.exhibit-card {
+  --tone: var(--tone-act);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px 26px 24px;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--bg) 62%, var(--panel));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 14%, transparent), 0 0 0 6px color-mix(in srgb, var(--tone) 8%, transparent), 0 24px 60px -24px color-mix(in srgb, var(--tone) 38%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--tone) 55%, var(--hairline));
+  outline-offset: 6px;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+.exhibit-card.tone-act { --tone: var(--tone-act); }
+.exhibit-card.tone-cream { --tone: var(--tone-cream); }
+.exhibit-card.tone-fix { --tone: var(--fix); }
+.exhibit-card.tone-fail { --tone: var(--fail); }
+
+.exhibit-spot {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--tone) 18%, transparent), transparent 70%);
+  transition: opacity 300ms var(--ease);
+}
+@media (hover: hover) and (pointer: fine) { .exhibit-card:hover .exhibit-spot { opacity: 1; } }
+
+.exhibit-head { display: flex; align-items: center; justify-content: space-between; }
+.exhibit-no { color: var(--tone); }
+.exhibit-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 50%;
+  color: var(--text); background: var(--glass); border: 1px solid var(--hairline); cursor: pointer;
+  transition: background-color 250ms var(--ease), border-color 250ms var(--ease);
+}
+.exhibit-toggle:hover { border-color: var(--tone); background: color-mix(in srgb, var(--tone) 14%, transparent); }
+.exhibit-toggle:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+.exhibit-title { font-size: clamp(1.45rem, 2vw, 2rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.01em; }
+
+.exhibit-figure { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; min-height: 52px; }
+.exhibit-num { font-family: "EB Garamond", serif; font-size: clamp(2.4rem, 3.4vw, 3.4rem); font-weight: 500; line-height: 1; letter-spacing: -0.02em; color: var(--text); }
+.exhibit-cap { color: var(--muted); max-width: 18ch; line-height: 1.35; }
+.exhibit-chip {
+  display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--tone) 55%, var(--hairline)); background: var(--glass); font-size: 14px; letter-spacing: 0.02em; text-transform: none;
+}
+.exhibit-chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--tone); box-shadow: 0 0 10px var(--tone); }
+
+.viz {
+  position: relative; flex: 1 1 110px; min-height: 64px; border-radius: 14px; overflow: hidden;
+  border: 1px solid var(--hairline);
+  background:
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--tone) 10%, transparent) 0 1px, transparent 1px 18px),
+    repeating-linear-gradient(180deg, color-mix(in srgb, var(--tone) 10%, transparent) 0 1px, transparent 1px 18px),
+    color-mix(in srgb, var(--bg) 70%, transparent);
+}
+.viz canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.exhibit-quote { font-family: "EB Garamond", serif; font-style: italic; font-size: clamp(1.2rem, 1.55vw, 1.5rem); line-height: 1.25; color: var(--text); }
+.exhibit-quote::before { content: "\201C"; color: var(--tone); margin-right: 2px; }
+.exhibit-quote::after { content: "\201D"; color: var(--tone); margin-left: 1px; }
+.exhibit-cta { margin-top: 2px; }
+
+/* Incident panel: expands over the card with Flip */
+.incident {
+  position: absolute; z-index: 5; right: 20px; top: 18px; width: 34px; height: 34px; border-radius: 999px;
+  opacity: 0; visibility: hidden; overflow: hidden; pointer-events: none;
+  background: color-mix(in srgb, var(--bg) 94%, var(--panel)); border: 1px solid color-mix(in srgb, var(--tone) 40%, var(--hairline));
+}
+.incident.is-open { right: 0; top: 0; width: 100%; height: 100%; border-radius: 22px; opacity: 1; visibility: visible; pointer-events: auto; padding: 72px 26px 26px; }
+.exhibit-card.is-open .exhibit-head { position: relative; z-index: 6; }
+.incident-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 0; }
+.incident-field dt { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.incident-field dt i { width: 6px; height: 6px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
+.incident-field dd { margin: 6px 0 0; font-size: 15px; line-height: 1.45; }
+.field-fail { --c: var(--fail); } .field-act { --c: var(--tone-act); } .field-fix { --c: var(--fix); } .field-signal { --c: var(--signal); }
+.field-fail dt { color: var(--fail); } .field-act dt { color: var(--tone-act); } .field-fix dt { color: var(--fix); } .field-signal dt { color: var(--signal); }
+
+.museum-progress { display: none; }
+
+/* Desktop: pinned stage, cards absolutely placed and driven by scroll */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .museum-wall.is-pinned { height: 100svh; padding: 12px 0; }
+  .museum-wall.is-pinned .museum-panel { height: 100%; display: flex; flex-direction: column; padding: 84px 24px 18px; }
+  .museum-wall.is-pinned .museum-top { gap: 8px; }
+  .museum-wall.is-pinned .exhibit-stage { position: relative; flex: 1; min-height: 0; width: 100%; max-width: none; margin: 8px 0 0; display: block; }
+  .museum-wall.is-pinned .exhibit-card {
+    position: absolute; left: 50%; top: 50%;
+    width: clamp(360px, 31vw, 460px); height: min(calc(100% - 20px), 590px);
+    will-change: transform, opacity;
+  }
+  .museum-wall.is-pinned .museum-progress {
+    display: flex; align-items: center; justify-content: center; gap: 18px; padding-top: 10px;
+  }
+  .museum-jump { display: flex; gap: 6px; }
+  .exhibit-jump { padding: 6px 10px; border-radius: 999px; border: 1px solid var(--hairline); color: var(--muted); background: none; cursor: pointer; transition: color 250ms var(--ease), border-color 250ms var(--ease); }
+  .exhibit-jump.is-on, .exhibit-jump:hover { color: var(--text); border-color: var(--signal); }
+  .exhibit-jump:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+  .museum-count { color: var(--muted); }
+  .museum-bar { width: 160px; height: 2px; border-radius: 2px; background: var(--hairline); overflow: hidden; display: block; }
+  .museum-bar-fill { display: block; height: 100%; background: var(--signal); transform-origin: left center; transform: scaleX(0); }
+}
+@media (min-width: 1024px) and (max-height: 820px) and (prefers-reduced-motion: no-preference) {
+  .museum-wall.is-pinned .museum-panel { padding-top: 76px; }
+  .exhibit-card { padding: 20px 22px 20px; gap: 10px; }
+  .exhibit-num { font-size: 2.3rem; }
+  .exhibit-quote { font-size: 1.15rem; }
+}
+
+/* Tablet and phones: vertical stack (tilt straightens on entry). Reduced motion: static grid. */
+@media (min-width: 768px) and (max-width: 1023px) { .museum-panel { padding: 72px 28px 40px; } }
+@media (prefers-reduced-motion: reduce) {
+  .exhibit-stage { display: grid; grid-template-columns: 1fr; max-width: 1100px; gap: 28px; }
+  .viz { flex: none; height: 110px; }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 768px) { .exhibit-stage { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) { .viz { flex: none; height: 120px; } }
