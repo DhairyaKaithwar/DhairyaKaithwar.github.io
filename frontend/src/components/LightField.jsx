@@ -11,10 +11,10 @@ uniform vec2 uRes; uniform float uT; uniform float uDark;
 ${NOISE}
 void main(){
   vec2 uv = gl_FragCoord.xy / uRes;
-  vec2 p = uv * vec2(uRes.x / uRes.y, 1.0) * 1.1;
+  vec2 p = uv * vec2(uRes.x / uRes.y, 1.0) * 1.0;
   float t = uT * 0.012;
   float f = fbm(p + vec2(t, -t * 0.7) + 1.7 * vec2(fbm(p * 0.9 + t), fbm(p * 0.9 - t + 5.0)));
-  float m = smoothstep(0.3, 0.8, f);
+  float m = smoothstep(0.22, 0.62, f);
   vec3 charcoal = vec3(0.075, 0.072, 0.065);
   vec3 green = vec3(0.012, 0.31, 0.275);
   vec3 cream = vec3(1.0, 1.0, 0.922);

@@ -11,7 +11,7 @@ const smooth = (a, b, v) => {
 const layoutFor = (w, h, ih) =>
   w < 768
     ? { cell: 4, scale: (0.98 * h) / ih, sx: 0.5 * w, sy: 0.5 * h, r0: 0.34 * h, r1: 0.62 * h }
-    : { cell: 7, scale: (0.92 * h) / ih, sx: 0.71 * w, sy: 0.4 * h, r0: 0.3 * h, r1: 0.62 * h };
+    : { cell: 7, scale: (0.84 * h) / ih, sx: 0.71 * w, sy: 0.36 * h, r0: 0.3 * h, r1: 0.62 * h };
 
 const blueAt = (px, k) => smooth(0.045, 0.09, (px[k + 2] - px[k]) / 255);
 
