@@ -163,7 +163,7 @@ body { font-size: 17px; }
   color: var(--text);
 }
 
-.plaque-no, .door-no {
+.plaque-no {
   display: inline-block;
   padding: 4px 12px;
   border-radius: 999px;
@@ -197,7 +197,7 @@ body { font-size: 17px; }
   color: var(--text);
   transform-origin: left center;
   backface-visibility: hidden;
-  transition: transform 1100ms var(--ease), background-color 300ms var(--ease);
+  transition: background-color 300ms var(--ease);
 }
 
 /* Door reads as an object in both themes: light rim, soft inner shadow, inset panel moldings. */
@@ -233,10 +233,34 @@ body { font-size: 17px; }
 
 .door-leaf:hover { background: color-mix(in srgb, var(--card) 94%, #000); }
 .door-leaf:focus-visible { outline: 2px solid var(--accent); outline-offset: -8px; }
-.doorway.is-open .door-leaf { transform: rotateY(-104deg); pointer-events: none; }
+.doorway.is-open .door-leaf { pointer-events: none; }
 
 .door-title { font-family: "EB Garamond", serif; font-size: clamp(1.6rem, 2.4vw, 2.5rem); font-weight: 500; line-height: 1.05; }
-.door-knob { position: absolute; right: 18px; top: 56%; width: 10px; height: 10px; border-radius: 50%; background: var(--text); opacity: 0.35; }
+
+/* Brass number plate and knob (palette orange, tinted) */
+.door-no {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 4px;
+  white-space: nowrap;
+  color: #1A1A1A;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 62%, #FFFFEB), var(--accent) 48%, color-mix(in srgb, var(--accent) 72%, #1A1A1A));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 235, 0.7), inset 0 -1px 0 rgba(26, 26, 26, 0.3), 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+.door-knob {
+  position: absolute;
+  right: 18px;
+  top: 56%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--accent) 55%, #FFFFEB), var(--accent) 55%, color-mix(in srgb, var(--accent) 65%, #1A1A1A));
+  box-shadow: 0 0 0 4px rgba(26, 26, 26, 0.12), 0 3px 6px rgba(0, 0, 0, 0.4);
+}
 
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .museum-panel { height: 100vh; overflow: hidden; }
@@ -252,7 +276,7 @@ body { font-size: 17px; }
     height: clamp(440px, calc(100svh - 230px), 680px);
     margin-top: 24px;
   }
-  .doorway { flex: 1 1 0; min-width: 0; border-radius: var(--arch) var(--arch) 20px 20px; transition: flex-grow 900ms var(--ease); }
+  .doorway { flex: 1 1 0; min-width: 0; border-radius: var(--arch) var(--arch) 20px 20px; }
   .doorway.is-open { flex-grow: 3.2; }
   /* The plaque never reaches into the arch: its top padding clears the curve at the card's corners. */
   .plaque {
@@ -453,4 +477,20 @@ body { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .scroll-cue span { animation: none; opacity: 1; }
+}
+
+/* Museum edges: soft fades so the page colour scrubs into the green panel and back out */
+.museum-wrap { position: relative; }
+.museum-fade { position: absolute; left: 0; right: 0; height: min(22vh, 200px); pointer-events: none; z-index: -1; }
+.museum-fade-top {
+  top: calc(min(22vh, 200px) * -1);
+  background: linear-gradient(to bottom, rgba(3, 79, 70, 0), rgba(3, 79, 70, 0.14) 30%, rgba(3, 79, 70, 0.55) 65%, #034F46);
+}
+.museum-fade-bottom {
+  top: 100%;
+  background: linear-gradient(to top, rgba(3, 79, 70, 0), rgba(3, 79, 70, 0.14) 30%, rgba(3, 79, 70, 0.55) 65%, #034F46);
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .door-no { padding: 5px 9px; font-size: 10.5px; letter-spacing: 0.1em; }
 }

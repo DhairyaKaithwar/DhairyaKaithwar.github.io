@@ -96,7 +96,7 @@ async function runConfig({ w, h, theme, reduced }) {
         const pinned = !reduced && w >= 1024;
         if (pinned) {
           for (const p of [0.02, 0.15, 0.4, 0.65, 0.95]) {
-            await scrollToY(page, top + p * 3.2 * vh, 1500);
+            await scrollToY(page, top + p * 3.2 * vh, 2300);
             await shot(`03-museum-p${Math.round(p * 100)}`);
           }
         } else {
