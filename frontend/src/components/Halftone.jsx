@@ -13,10 +13,36 @@ const layoutFor = (w, h, ih) =>
     ? { cell: 4, scale: (0.98 * h) / ih, sx: 0.5 * w, sy: 0.5 * h, r0: 0.34 * h, r1: 0.62 * h }
     : { cell: 7, scale: (1.0 * h) / ih, sx: 0.71 * w, sy: 0.48 * h, r0: 0.3 * h, r1: 0.6 * h };
 
-const toneFor = (px, k, dark) => {
+const blueAt = (px, k) => smooth(0.045, 0.09, (px[k + 2] - px[k]) / 255);
+
+// The photo's blue wall shadow is masked out. Its edge pixels are only faintly blue, so the
+// mask is grown by two cells in every direction; otherwise the edge leaves a line of dots.
+const growMask = (px, cols, rows, reach = 2) => {
+  const base = new Float32Array(cols * rows);
+  for (let n = 0; n < cols * rows; n++) base[n] = blueAt(px, n * 4);
+  const grown = new Float32Array(cols * rows);
+  for (let j = 0; j < rows; j++) {
+    for (let i = 0; i < cols; i++) {
+      let m = 0;
+      for (let dj = -reach; dj <= reach; dj++) {
+        const y = j + dj;
+        if (y < 0 || y >= rows) continue;
+        for (let di = -reach; di <= reach; di++) {
+          const x = i + di;
+          if (x < 0 || x >= cols) continue;
+          const v = base[y * cols + x];
+          if (v > m) m = v;
+        }
+      }
+      grown[j * cols + i] = m;
+    }
+  }
+  return grown;
+};
+
+const toneFor = (px, k, dark, blue) => {
   const [r, g, b] = [px[k], px[k + 1], px[k + 2]];
   const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-  const blue = smooth(0.045, 0.09, (b - r) / 255);
   if (!dark) return smooth(0.3, 0.92, 1 - lum) * (1 - blue);
   const sat = (Math.max(r, g, b) - Math.min(r, g, b)) / 255;
   const wall = smooth(0.64, 0.76, lum) * (1 - smooth(0.05, 0.1, sat));
@@ -35,6 +61,7 @@ const buildDots = (img, w, h, dark) => {
   const octx = off.getContext("2d", { willReadFrequently: true });
   octx.drawImage(img, left / L.cell, top / L.cell, (img.width * L.scale) / L.cell, (img.height * L.scale) / L.cell);
   const px = octx.getImageData(0, 0, cols, rows).data;
+  const blue = growMask(px, cols, rows);
   const dots = [];
   for (let j = 0; j < rows; j++) {
     for (let i = 0; i < cols; i++) {
@@ -44,7 +71,7 @@ const buildDots = (img, w, h, dark) => {
       const y = j * L.cell + L.cell / 2;
       const dist = Math.hypot(x - L.sx, y - L.sy);
       const weight = (1 - smooth(L.r0, L.r1, dist)) * (1 - smooth(0.9 * h, h, y));
-      const r = (L.cell / 2) * 1.08 * toneFor(px, k, dark) * weight;
+      const r = (L.cell / 2) * 1.08 * toneFor(px, k, dark, blue[j * cols + i]) * weight;
       if (r < 0.35) continue;
       dots.push({ x, y, r, d: (dist / L.r1) * 0.22 + Math.random() * 0.3, ox: Math.random() * w, oy: Math.random() * h });
     }

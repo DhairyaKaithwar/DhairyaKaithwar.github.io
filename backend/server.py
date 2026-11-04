@@ -1,7 +1,6 @@
 import asyncio
 from contextlib import suppress
-from fastapi import FastAPI, APIRouter, Query, HTTPException
-from fastapi.responses import FileResponse
+from fastapi import FastAPI, APIRouter, Query
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -86,13 +85,6 @@ async def get_status_checks(limit: int = Query(20, ge=1, le=100)):
             check['timestamp'] = datetime.fromisoformat(check['timestamp'])
     
     return status_checks
-
-@api_router.get("/temp/screenshots")
-async def temp_screenshots():
-    path = Path("/tmp/dhairya-screenshots.zip")
-    if not path.exists():
-        raise HTTPException(status_code=404)
-    return FileResponse(path, media_type="application/zip", filename=path.name)
 
 # Include the router in the main app
 app.include_router(api_router)

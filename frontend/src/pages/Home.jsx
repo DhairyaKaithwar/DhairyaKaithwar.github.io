@@ -6,12 +6,19 @@ import { Timeline } from "@/sections/Timeline";
 import { MuseumOfFailures } from "@/sections/MuseumOfFailures";
 import { Skills, Achievements, Contact } from "@/sections/Closing";
 
-const skipIntro = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const INTRO_KEY = "introSeen";
+const skipIntro = () => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return true;
+  try { return sessionStorage.getItem(INTRO_KEY) === "1"; } catch (e) { return false; }
+};
 
 export default function Home() {
   const ref = useRef(null);
   const [ready, setReady] = useState(skipIntro);
-  const onIntroDone = useCallback(() => setReady(true), []);
+  const onIntroDone = useCallback(() => {
+    try { sessionStorage.setItem(INTRO_KEY, "1"); } catch (e) { /* storage unavailable */ }
+    setReady(true);
+  }, []);
   useReveal(ref);
   useCountUp(ref);
   return (

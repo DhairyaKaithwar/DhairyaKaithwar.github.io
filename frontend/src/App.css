@@ -5,7 +5,7 @@
   --muted: #666666;
   --shell: rgba(26, 26, 26, 0.05);
   --line: rgba(26, 26, 26, 0.12);
-  --overlay: rgba(255, 255, 235, 0.8);
+  --overlay: rgba(255, 255, 235, 0.92);
   --lavender: #F0D7FF;
   --green: #034F46;
   --cream: #FFFFEB;
@@ -22,7 +22,7 @@
   --muted: #A8A89A;
   --shell: rgba(255, 255, 235, 0.05);
   --line: rgba(255, 255, 235, 0.12);
-  --overlay: rgba(20, 20, 18, 0.8);
+  --overlay: rgba(20, 20, 18, 0.92);
 }
 
 body {

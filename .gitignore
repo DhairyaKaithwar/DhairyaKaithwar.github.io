@@ -83,3 +83,7 @@ android-sdk/
 
 # overlay black-box crash/user-report dumps — session data, never history
 **/.emergent/recordings/
+
+# Local screenshots and build output
+.screenshots/
+frontend/build/

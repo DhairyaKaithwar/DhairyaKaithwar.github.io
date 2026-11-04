@@ -2,7 +2,7 @@ import "@/App.css";
 import "@/creative.css";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Home from "@/pages/Home";
-import Whisper from "@/pages/Whisper";
+import Wispr from "@/pages/Wispr";
 import Story from "@/pages/Story";
 import { useParams } from "react-router-dom";
 
@@ -20,7 +20,7 @@ function App() {
       <ThemeCord />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/wispr" element={<Whisper />} />
+        <Route path="/wispr" element={<Wispr />} />
         <Route path="/whisper" element={<Navigate to="/wispr" replace />} />
         <Route path="/museum-of-failures/:id" element={<StoryRoute />} />
       </Routes>
