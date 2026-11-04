@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap, decode, MQ } from "@/lib/motion";
 
-const CYCLE = 2.5; // seconds per role: 1.65 hold + 0.35 flip out + 0.5 flip in
-const SWAP_AT = 2.0; // the text changes at this point of a cycle
+const CYCLE = 2.7; // seconds per role: 1.85 hold + 0.35 flip out + 0.5 flip in
+const SWAP_AT = 2.2; // the text changes at this point of a cycle
 
 // The rotating role card. Whatever interrupts it (a theme switch, a hidden tab, reduced motion, a jump
 // scroll), it always ends on a clean role name, never half-decoded text.
@@ -30,8 +30,8 @@ export const RoleFlip = ({ roles }) => {
     const tl = gsap.timeline({ repeat: -1 });
     roles.forEach((_, k) => {
       const next = roles[(k + 1) % roles.length];
-      tl.to(el, { rotateX: -90, opacity: 0.4, duration: 0.35, ease: "power2.in" }, "+=1.65")
-        .call(() => { decodes.push(decode(el, next, { duration: 0.5 })); })
+      tl.to(el, { rotateX: -90, opacity: 0.4, duration: 0.35, ease: "power2.in" }, "+=1.85")
+        .call(() => { decodes.push(decode(el, next, { duration: 0.3 })); })
         .fromTo(el, { rotateX: 90, opacity: 0.4 }, { rotateX: 0, opacity: 1, duration: 0.5, ease: "back.out(1.6)", immediateRender: false });
     });
     // Back to a clean resting state: right text, card flat, timeline restarted at the start of that role.
