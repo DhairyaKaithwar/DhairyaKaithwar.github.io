@@ -6,8 +6,9 @@ import { PillButton } from "@/components/Soft";
 import { SectionIndex } from "@/components/SectionIndex";
 import { Crosshairs } from "@/components/BlueprintGrid";
 import { Viz1 } from "@/components/viz/Viz1";
+import { Viz2 } from "@/components/viz/Viz2";
 
-const VIZ = { 1: Viz1 };
+const VIZ = { 1: Viz1, 2: Viz2 };
 
 const N = exhibits.length;
 const pad = (n) => String(n).padStart(2, "0");
