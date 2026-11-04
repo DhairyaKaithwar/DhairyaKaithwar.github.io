@@ -55,7 +55,7 @@ const Door = ({ ex, n, open, onOpen }) => (
 const usePinnedDoors = (panel, bar, trigger, setActive, setMode) => {
   useEffect(() => {
     const mm = gsap.matchMedia();
-    mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+    mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
       setMode("pinned");
       trigger.current = ScrollTrigger.create({
         trigger: panel.current,
