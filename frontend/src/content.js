@@ -10,12 +10,7 @@ export const timeline = [
     range: "July 2025 – present",
     entry: "SDE 1, Digicraft.AI",
     meta: "Software Development Engineer 1, Digicraft.AI, New Delhi (July 2025 – present)",
-    details: [
-      "Built NestJS microservices and a 14-step event-driven order state machine for an ONDC mutual-fund platform.",
-      "Built catalog ingestion normalizing 20+ providers into 12+ MongoDB collections; incremental sync over 3,000+ records.",
-      "Built an agentic FastAPI + Gemini backend with 18 typed tools and deterministic guardrails.",
-      "Built a React/TypeScript admin platform with a schema-driven form engine and 3-level RBAC; mentored 2 interns.",
-    ],
+    details: ["Five tracks of work, shown in the next section."],
   },
   {
     year: "2025",
@@ -82,6 +77,7 @@ export const skills = [
   { group: "AI", items: "LLM function calling, Gemini, agentic workflows, guardrails, stateful dialogue" },
   { group: "Frontend", items: "React 18, TypeScript, Redux, MobX-State-Tree, React Router v6, Vite, Tailwind" },
   { group: "Quality and delivery", items: "Jest, mocking, Docker, Jenkins, Grafana, Git, Jira, Agile" },
+  { group: "Domain", items: "ONDC, Beckn Protocol, financial workflows, order lifecycles" },
 ];
 
 export const achievementTiles = [
@@ -100,3 +96,41 @@ export const links = {
 };
 
 export const contact = { statement: "Let's build something reliable together" };
+
+// Work at Digicraft: five tracks, in the order Dhairya asked for. Wording is his, verbatim.
+export const digicraft = [
+  {
+    title: "Monolith to microservices",
+    line: "Led the move from a monolith to NestJS microservices (order, catalog, scheduler, admin), so each service can be built, deployed and scaled on its own.",
+    chips: ["NestJS", "14-step order state machine", "Independent deploys", "Docker + Jenkins"],
+  },
+  {
+    title: "ETL pipelines",
+    line: "Designed catalog ingestion that normalizes 20+ provider formats into one internal schema across 12+ MongoDB collections. Onboarding a new provider means writing one mapper instead of changing the whole system.",
+    chips: ["20+ providers", "12+ collections", "One unified schema"],
+  },
+  {
+    title: "Synchronization",
+    line: "Replaced full syncs with entity-level incremental sync over 3,000+ records, cutting records processed per cycle by ~99.8% (internal measurement) and the compute and database load that went with them.",
+    chips: ["~99.8% fewer records", "Lower compute and DB load"],
+    link: { label: "Read Exhibit 03 \u2192", href: "/museum-of-failures/3" },
+  },
+  {
+    title: "ONDC TSP certification",
+    line: "Led the team to ONDC TSP certification for a white-label e-commerce solution. One certified platform can be rebranded for many clients, so each new client avoids a rebuild.",
+    chips: ["Team lead", "White-label", "ONDC"],
+  },
+  {
+    title: "Agentic work",
+    line: "Built an agentic FastAPI and Gemini backend with 18 typed tools and deterministic guardrails. The backend, not the model, controls each workflow step, so the system\u2019s behavior stays predictable.",
+    chips: ["18 typed tools", "Server-side guardrails"],
+    link: { label: "Read Exhibit 04 \u2192", href: "/museum-of-failures/4" },
+  },
+];
+
+export const digicraftAlso = [
+  "React/TypeScript admin platform with schema-driven forms and 3-level RBAC",
+  "Docker, Jenkins CI/CD, Grafana logging",
+  "Mentored 2 interns",
+  "Security for sensitive investor data",
+];
