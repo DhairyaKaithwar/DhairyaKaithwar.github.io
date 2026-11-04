@@ -544,7 +544,7 @@ h1 em, h2 em { font-style: italic; font-weight: 400; }
 }
 .stat-tile { border-radius: 22px; margin: 7px; }
 .stat-grid { gap: 28px; }
-.role-box { border-left: 0; position: relative; margin: 7px; }
+.role-box { border-left: 0; position: relative; margin: 48px 7px 7px; }
 .role-box::before {
   content: "";
   position: absolute;
@@ -845,3 +845,50 @@ h1 em, h2 em { font-style: italic; font-weight: 400; }
 .footer-row a:hover { color: var(--signal); }
 .footer-row a:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; border-radius: 4px; }
 @media (min-width: 768px) { .footer-row { justify-content: space-between; padding: 0 24px; } .site-footer { padding: 96px 14px 36px; } }
+
+/* ---- V2 step 7: story pages as an incident report ---- */
+.story-page { display: block; }
+.story-aside { display: none; }
+.story-article { max-width: var(--text-width); }
+.story-h2 { position: relative; }
+.story-h2.tone-fail { color: var(--fail); }
+.story-h2.tone-act { color: var(--tone-act); }
+.story-h2.tone-fix { color: var(--fix); }
+.story-h2.tone-signal { color: var(--signal); }
+.story-h2.tone-fail::before, .story-h2.tone-act::before, .story-h2.tone-fix::before, .story-h2.tone-signal::before {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 2px;
+  margin-bottom: 14px;
+  border-radius: 2px;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+}
+.story-quote { font-family: "Geist Mono", ui-monospace, Menlo, monospace; border: 1px solid var(--hairline); background: var(--glass); }
+
+@media (min-width: 1024px) {
+  .story-page { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 64px; align-items: start; }
+  .story-aside { display: block; position: sticky; top: 120px; align-self: start; }
+}
+.story-index-body { position: relative; padding-left: 22px; }
+.story-index-line { position: absolute; left: 0; top: 4px; bottom: 4px; width: 2px; height: calc(100% - 8px); overflow: visible; }
+.story-index-line path { fill: none; stroke-width: 1; }
+.story-index-line .base { stroke: var(--hairline); }
+.story-index-line .draw { stroke: var(--signal); filter: drop-shadow(0 0 3px color-mix(in srgb, var(--signal) 65%, transparent)); }
+.story-index ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+.story-index a { display: block; font-size: 14px; line-height: 1.35; color: var(--muted); text-decoration: none; transition: color 250ms var(--ease); }
+.story-index a:hover, .story-index a.is-on { color: var(--text); }
+.story-index a.is-on.tone-fail { color: var(--fail); } .story-index a.is-on.tone-act { color: var(--tone-act); }
+.story-index a.is-on.tone-fix { color: var(--fix); } .story-index a.is-on.tone-signal { color: var(--signal); }
+.story-index a:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 4px; }
+
+/* curtain uses the deep green */
+.page-curtain, .page-curtain::before { background: var(--deep); }
+
+/* /wispr in the same system */
+.wispr-card { margin-left: 7px; margin-right: 7px; }
+.video-slot { background: var(--glass); border: 0; border-radius: 22px; box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 14%, transparent), 0 0 0 6px var(--glass); outline: 1px solid var(--hairline); outline-offset: 6px; margin-left: 7px; margin-right: 7px; }
+.wispr-log li::before { font-family: "Geist Mono", ui-monospace, monospace; color: var(--signal); }
+
+.story-article > .section-index { display: inline-flex; margin-bottom: 14px; }

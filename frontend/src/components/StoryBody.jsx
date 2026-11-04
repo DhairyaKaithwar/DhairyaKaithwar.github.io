@@ -15,8 +15,21 @@ const parse = (body) => {
   return blocks;
 };
 
-const Block = ({ b }) => {
-  if (b.type === "h2") return <h2 className="story-h2">{b.text}</h2>;
+// Heading colour follows what the section is: problem, decision, outcome or lesson (else neutral).
+export const toneOf = (text) => {
+  const t = text.toLowerCase();
+  if (/\bproblem\b/.test(t)) return "fail";
+  if (/\bdecision\b/.test(t)) return "act";
+  if (/\boutcome\b/.test(t)) return "fix";
+  if (/\blesson\b/.test(t)) return "signal";
+  return "";
+};
+
+export const headingsOf = (body) =>
+  parse(body).filter((b) => b.type === "h2").map((b, i) => ({ id: `part-${i + 1}`, text: b.text, tone: toneOf(b.text) }));
+
+const Block = ({ b, id }) => {
+  if (b.type === "h2") return <h2 id={id} className={`story-h2 tone-${toneOf(b.text) || "none"}`}>{b.text}</h2>;
   if (b.type === "h3") return <h3 className="story-h3">{b.text}</h3>;
   if (b.type === "quote") return <p className="story-quote">{b.text}</p>;
   if (b.type === "ul")
@@ -28,8 +41,11 @@ const Block = ({ b }) => {
   return <p><Num text={b.text} /></p>;
 };
 
-export const StoryBody = ({ body }) => (
-  <div className="story-body" data-testid="story-body">
-    {parse(body).map((b, i) => <Block key={i} b={b} />)}
-  </div>
-);
+export const StoryBody = ({ body }) => {
+  let h = 0;
+  return (
+    <div className="story-body" data-testid="story-body">
+      {parse(body).map((b, i) => <Block key={i} b={b} id={b.type === "h2" ? `part-${++h}` : undefined} />)}
+    </div>
+  );
+};
