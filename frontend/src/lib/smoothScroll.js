@@ -1,11 +1,6 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { CustomEase } from "gsap/CustomEase";
-
-gsap.registerPlugin(ScrollTrigger, CustomEase);
-CustomEase.create("soft", "0.32,0.72,0,1");
+import { gsap, ScrollTrigger } from "@/lib/motion";
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

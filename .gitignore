@@ -87,3 +87,5 @@ android-sdk/
 # Local screenshots and build output
 .screenshots/
 frontend/build/
+
+package-lock.json

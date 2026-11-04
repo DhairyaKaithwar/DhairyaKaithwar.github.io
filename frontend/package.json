@@ -36,6 +36,7 @@
     "@craco/craco": "7.1.0",
     "autoprefixer": "10.4.20",
     "dotenv": "16.4.5",
+    "playwright": "^1.64.1",
     "postcss": "8.5.28",
     "tailwindcss": "3.4.17"
   },
