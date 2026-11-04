@@ -10,7 +10,7 @@ export const PageTransitions = () => {
   const curtain = useRef(null);
   const positions = useRef(new Map());
   const pending = useRef(false);
-  const first = useRef(true);
+  const shownKey = useRef(location.key); // the page already on screen (first load or reload)
   const here = useRef(location);
   here.current = location;
 
@@ -47,10 +47,9 @@ export const PageTransitions = () => {
 
   // A new page is in place: restore or reset scroll, then lift the curtain.
   useLayoutEffect(() => {
-    if (first.current) {
-      first.current = false;
-      return;
-    }
+    // Same page as before (first load, reload, or React StrictMode re-running this effect): no curtain.
+    if (shownKey.current === location.key) return;
+    shownKey.current = location.key;
     const el = curtain.current;
     const cover = !pending.current && !prefersReduced();
     if (cover) gsap.set(el, { yPercent: 0, display: "block" }); // back/forward: cover first, then reveal
