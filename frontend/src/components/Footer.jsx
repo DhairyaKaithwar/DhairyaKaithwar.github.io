@@ -32,7 +32,10 @@ export const Footer = () => {
 
   return (
     <footer ref={root} className="site-footer" data-testid="site-footer">
-      <div ref={word} className="footer-word" aria-hidden="true">Dhairya</div>
+      <div ref={word} className="footer-word" aria-hidden="true">
+        <span className="fw-line fw-1">Dhairya</span>
+        <span className="fw-line fw-2">Kaithwar</span>
+      </div>
       <nav className="mono footer-row" aria-label="Elsewhere">
         {row.map((l) =>
           l.href ? (
@@ -41,7 +44,7 @@ export const Footer = () => {
             <span key={l.label}>{l.label}</span>
           )
         )}
-        <span>© 2026 Dhairya</span>
+        <span>© 2026 Dhairya Kaithwar</span>
       </nav>
     </footer>
   );
