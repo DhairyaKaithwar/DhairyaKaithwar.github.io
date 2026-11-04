@@ -779,3 +779,49 @@ h1 em, h2 em { font-style: italic; font-weight: 400; }
 /* Chips: glass pills */
 .chip { background: var(--glass); border-color: var(--hairline); }
 .chip:hover { background: color-mix(in srgb, var(--text) 8%, transparent); }
+
+/* ---- V2 hero: shader field, HUD, index ---- */
+.hero-field { position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(60% 55% at 78% 50%, color-mix(in srgb, var(--signal) 10%, transparent), transparent 70%), var(--bg);
+  -webkit-mask-image: linear-gradient(#000 78%, transparent);
+  mask-image: linear-gradient(#000 78%, transparent); }
+.hero-field canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero-field.no-gl canvas { display: none; }
+
+.hero-index { position: absolute; z-index: 3; left: 24px; top: 36px; color: var(--muted); }
+@media (min-width: 1360px) { .hero-index { left: calc((100vw - 1280px) / 2 + 24px); } }
+
+/* Corner brackets framing the portrait */
+.hud { position: absolute; z-index: 2; pointer-events: none; inset: 88px 16px 20px; }
+@media (min-width: 768px) { .hud { inset: 110px max(24px, calc((100vw - 1280px) / 2 + 24px)) 74px 54%; } }
+.hud i { position: absolute; width: 22px; height: 22px; border: 0 solid color-mix(in srgb, var(--text) 45%, transparent); }
+.hud i:nth-child(1) { left: 0; top: 0; border-left-width: 1px; border-top-width: 1px; }
+.hud i:nth-child(2) { right: 0; top: 0; border-right-width: 1px; border-top-width: 1px; }
+.hud i:nth-child(3) { left: 0; bottom: 0; border-left-width: 1px; border-bottom-width: 1px; }
+.hud i:nth-child(4) { right: 0; bottom: 0; border-right-width: 1px; border-bottom-width: 1px; }
+
+/* Intro: waveform glow pulse and scan line */
+.intro-bg { background: #0E0E0D; }
+.intro-pill::after {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  border-radius: 999px;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--signal) 45%, transparent), transparent 75%);
+  opacity: 0;
+  pointer-events: none;
+  animation: intro-glow 1.6s ease-in-out infinite;
+}
+@keyframes intro-glow { 0%, 100% { opacity: 0.1; transform: scale(0.92); } 50% { opacity: 0.85; transform: scale(1.08); } }
+.intro-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, var(--signal) 20%, var(--signal) 80%, transparent);
+  box-shadow: 0 0 18px 2px color-mix(in srgb, var(--signal) 55%, transparent);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) { .intro-pill::after { animation: none; opacity: 0.3; } }

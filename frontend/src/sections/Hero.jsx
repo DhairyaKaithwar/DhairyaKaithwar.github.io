@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { PillButton } from "@/components/Soft";
 import { Halftone } from "@/components/Halftone";
+import { GrainField } from "@/components/GrainField";
 import { RoleFlip } from "@/components/RoleFlip";
 import { hero, links, roles } from "@/content";
 import { gsap, SplitText, EASE, DUR, STAGGER, MQ } from "@/lib/motion";
@@ -38,7 +39,6 @@ const useHeroScroll = (ref) => {
     mm.add(MQ.motion, () => {
       const q = gsap.utils.selector(ref.current);
       const scrub = { trigger: ref.current, start: "top top", end: "bottom top", scrub: true };
-      gsap.to(q(".halftone"), { yPercent: 10, ease: "none", scrollTrigger: scrub });
       gsap.to(q(".hero-word"), { yPercent: -22, ease: "none", scrollTrigger: scrub });
       gsap.to(q(".hero-inner"), {
         opacity: 0, y: -40, ease: "none",
@@ -60,11 +60,14 @@ export const Hero = ({ ready, portrait }) => {
 
   return (
     <section ref={ref} data-testid="hero-section" className={`hero ${ready ? "is-ready" : ""}`}>
+      <GrainField />
+      <span className="mono hero-index" aria-hidden="true">00</span>
       <div className="hero-visual">
         <span data-hero-title data-testid="hero-title" className="hero-word" aria-hidden="true" style={{ visibility: ready ? "visible" : "hidden" }}>
           Portfolio<span className="title-dot" />
         </span>
         <Halftone play={portrait ?? ready} />
+        <div className="hud" aria-hidden="true"><i /><i /><i /><i /></div>
       </div>
       <div className="hero-inner">
         <div className="hero-copy">

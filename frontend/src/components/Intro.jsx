@@ -63,6 +63,10 @@ const buildTimeline = (el, finish, onWipe) => {
   });
 
   t.call(() => onWipe?.(), null, T.settle);
+  // A thin scan line sweeps down the screen with the wipe.
+  const scan = q(".intro-scan")[0];
+  t.fromTo(scan, { y: 0, opacity: 1 }, { y: () => window.innerHeight, opacity: 0.9, duration: 0.95, ease: "soft" }, T.settle);
+  t.to(scan, { opacity: 0, duration: 0.2 }, T.settle + 0.8);
   t.to(q(".intro-skip")[0], { opacity: 0, duration: 0.3 }, T.settle);
   t.to(q(".intro-bg")[0], { clipPath: "inset(0% 0% 100% 0%)", duration: 0.95, ease: "soft" }, T.settle);
   t.to(row, {
@@ -116,6 +120,7 @@ export const Intro = ({ onDone, onWipe }) => {
           ))}
           <span className="intro-dot title-dot" />
         </div>
+        <div className="intro-scan" />
         <div className="intro-pill" data-testid="intro-pill">
           {BARS.map((b, i) => <span key={i} className="intro-bar" style={{ height: `${b * 18}px` }} />)}
         </div>
