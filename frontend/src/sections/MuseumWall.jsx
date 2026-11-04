@@ -13,6 +13,8 @@ import { Viz4 } from "@/components/viz/Viz4";
 const VIZ = { 1: Viz1, 2: Viz2, 3: Viz3, 4: Viz4 };
 
 const TITLE = { __html: "Museum of <em>Failures</em>" };
+const EXPLAINER = "A museum of my own engineering mistakes. Each exhibit is a failure from real work: what broke, what I decided, what changed, and what I learned. Open one to read the full story.";
+const EXPLAINER_NOTE = "Told in my own words, without internal code.";
 const N = exhibits.length;
 const pad = (n) => String(n).padStart(2, "0");
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
@@ -228,6 +230,10 @@ export const MuseumWall = () => {
         <div className="museum-top">
           <SectionIndex n="03" label="Museum of Failures" />
           <h2 className="section-title museum-title" dangerouslySetInnerHTML={TITLE} />
+          <div className="museum-explainer" data-testid="museum-explainer">
+            <p className="mono museum-note">{EXPLAINER}</p>
+            <p className="museum-note-small">{EXPLAINER_NOTE}</p>
+          </div>
         </div>
         <div ref={stage} className="exhibit-stage" data-testid="museum-doors">
           {exhibits.map((ex, i) => (

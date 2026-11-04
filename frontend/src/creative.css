@@ -975,3 +975,17 @@ html.menu-open .site-header { background: transparent; border-bottom-color: tran
   pointer-events: none;
 }
 .contact-inner .section-index { color: var(--text); }
+
+/* ---- Museum explainer ---- */
+.museum-explainer { max-width: 52ch; margin-top: 4px; }
+.museum-note { margin: 0; text-transform: none; font-size: 12.5px; line-height: 1.55; letter-spacing: 0.01em; color: var(--muted); }
+.museum-note-small { margin: 8px 0 0; font-size: 12px; line-height: 1.4; color: var(--muted); opacity: 0.92; }
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .museum-wall.is-pinned .museum-panel { padding-top: 74px; }
+  .museum-wall.is-pinned .museum-top { gap: 6px; }
+  .museum-wall.is-pinned .museum-title { font-size: clamp(2rem, 3.4vw, 3.2rem); }
+  .museum-wall.is-pinned .museum-note { font-size: 12px; line-height: 1.45; }
+  .museum-wall.is-pinned .museum-note-small { margin-top: 4px; }
+  /* clear the note and the card's 6px outer ring */
+  .museum-wall.is-pinned .exhibit-stage { margin-top: 24px; }
+}

@@ -101,7 +101,7 @@ async function runConfig({ w, h, theme, reduced }) {
             await shot(`03-museum-${label}`);
           }
         } else {
-          const cards = await page.$$(".exhibit-card");
+          const cards = await page.$$(".museum-wall .exhibit-card");
           let i = 1;
           for (const d of cards) {
             const y = await d.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
