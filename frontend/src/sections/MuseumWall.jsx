@@ -12,6 +12,7 @@ import { Viz4 } from "@/components/viz/Viz4";
 
 const VIZ = { 1: Viz1, 2: Viz2, 3: Viz3, 4: Viz4 };
 
+const TITLE = { __html: "Museum of <em>Failures</em>" };
 const N = exhibits.length;
 const pad = (n) => String(n).padStart(2, "0");
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
@@ -152,14 +153,17 @@ export const MuseumWall = () => {
         els.forEach((el, i) => {
           const d = i - pos;
           const ad = Math.abs(d);
+          // Neighbours are dimmed and softly blurred so their text stays unreadable on purpose.
+          const far = Math.min(ad, 1);
           gsap.set(el, {
             xPercent: -50,
             yPercent: -50,
             x: d * spread,
-            y: 24 * Math.min(ad, 1) + DRIFT[i] * (pos - 1.5) * 12,
-            rotation: TILT[i] * Math.min(ad, 1),
+            y: 24 * far + DRIFT[i] * (pos - 1.5) * 12,
+            rotation: TILT[i] * far,
             scale: 1 - 0.07 * Math.min(ad, 1.5),
-            opacity: Math.max(0.28, 1 - 0.34 * ad),
+            opacity: Math.max(0.3, 1 - 0.55 * far - 0.1 * Math.max(0, ad - 1)),
+            filter: far > 0.02 ? `blur(${(2 * far).toFixed(2)}px)` : "none",
             zIndex: Math.round(100 - ad * 10),
           });
         });
@@ -223,7 +227,7 @@ export const MuseumWall = () => {
         <Crosshairs />
         <div className="museum-top">
           <SectionIndex n="02" label="Museum of Failures" />
-          <h2 className="section-title museum-title">Museum of <em>Failures</em></h2>
+          <h2 className="section-title museum-title" dangerouslySetInnerHTML={TITLE} />
         </div>
         <div ref={stage} className="exhibit-stage" data-testid="museum-doors">
           {exhibits.map((ex, i) => (

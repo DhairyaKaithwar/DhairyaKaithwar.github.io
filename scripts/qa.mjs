@@ -4,7 +4,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const { chromium } = createRequire(join(root, "frontend", "package.json"))("playwright");
-const URL = "http://localhost:3000";
+const URL = process.env.QA_URL || "http://localhost:3000";
 const b = await chromium.launch();
 const init = (t) => { localStorage.setItem("theme", t); sessionStorage.setItem("introSeen", "1"); };
 

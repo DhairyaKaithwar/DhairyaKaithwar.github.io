@@ -6,6 +6,9 @@ import { RoleFlip } from "@/components/RoleFlip";
 import { hero, links, roles } from "@/content";
 import { gsap, SplitText, EASE, DUR, STAGGER, MQ } from "@/lib/motion";
 
+// React never reconciles this text again, so SplitText can split and revert it safely.
+const GREETING = { __html: "Hi, I'm <em>Dhairya</em>. I am a" };
+
 const buttons = [
   { label: "Resume", id: "resume", href: links.resume, external: true },
   { label: "LinkedIn", id: "linkedin", href: links.linkedin, external: true },
@@ -72,7 +75,7 @@ export const Hero = ({ ready, portrait }) => {
       <div className="hero-inner">
         <div className="hero-copy">
           <h1 className="hero-greeting" data-testid="hero-greeting">
-            <span className="hero-greet-text">Hi, I'm <em>Dhairya</em>. I am a</span>
+            <span className="hero-greet-text" dangerouslySetInnerHTML={GREETING} />
             <span className="sr-only"> {roles.join(", ")}</span>
             <RoleFlip roles={roles} />
           </h1>

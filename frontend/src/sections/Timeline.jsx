@@ -4,8 +4,9 @@ import { YearRoller } from "@/components/YearRoller";
 import { timeline } from "@/content";
 import { Num } from "@/components/Num";
 import { SectionIndex } from "@/components/SectionIndex";
-import { gsap, ScrollTrigger, EASE, MQ, scrambleIn, prefersReduced } from "@/lib/motion";
+import { gsap, ScrollTrigger, EASE, MQ, decode } from "@/lib/motion";
 
+const TITLE = { __html: "Let's go back in <em>time</em>" };
 const N = timeline.length;
 const DIGITS = timeline.map((t) => t.digits.split("").map(Number));
 const pad = (n) => String(n).padStart(2, "0");
@@ -31,7 +32,7 @@ const usePinnedTimeline = (refs, setActive, setPinned) => {
       const strips = roller.current.querySelectorAll(".roller-strip");
       const entries = [...list.current.querySelectorAll(":scope > .tl-entry")];
       const bodies = entries; // whole glass cards dim, not just their text
-      const m = { tops: [], D: 0, avail: 0 };
+      const m = { tops: [], heights: [], D: 0, avail: 0 };
       const nodes = [list.current, glow.current, fill.current];
       let shown = -1;
 
@@ -40,6 +41,7 @@ const usePinnedTimeline = (refs, setActive, setPinned) => {
         const rTop = right.current.getBoundingClientRect().top;
         m.avail = Math.max(240, window.innerHeight - (rTop - sTop) - 40);
         m.tops = entries.map((e) => e.offsetTop);
+        m.heights = entries.map((e) => e.offsetHeight);
         m.D = Math.max(0, list.current.offsetHeight - m.avail);
         section.current.style.setProperty("--tl-avail", `${m.avail}px`);
         // The line is an SVG path as tall as the pinned stage; DrawSVG draws it as you scroll.
@@ -59,9 +61,12 @@ const usePinnedTimeline = (refs, setActive, setPinned) => {
           gsap.set(strip, { yPercent: -v * 10 });
         });
         if (!list.current) return;
-        const listY = -(pos / (N - 1)) * m.D;
-        const top = m.tops[i] + (m.tops[i + 1] - m.tops[i]) * g;
-        const dotY = top + listY;
+        // Centre the active card vertically in the stage (interpolated between neighbouring cards).
+        const mid = (k) => m.tops[k] + m.heights[k] / 2;
+        const centre = mid(i) + (mid(i + 1) - mid(i)) * g;
+        const listY = m.avail / 2 - centre;
+        const topA = m.tops[i] + (m.tops[i + 1] - m.tops[i]) * g;
+        const dotY = topA + listY;
         gsap.set(list.current, { y: listY });
         gsap.set(glow.current, { y: dotY });
         gsap.set(fill.current, { drawSVG: `0% ${clamp01((dotY + 34) / m.avail) * 100}%` });
@@ -125,25 +130,20 @@ export const Timeline = () => {
   const [refs] = useState(() => ({ section, list, glow, track, fill, right, roller }));
   usePinnedTimeline(refs, setActive, setPinned);
 
-  // The date range under the year decodes whenever the active entry changes (text is set imperatively).
+  // The date range under the year decodes whenever the active entry changes. It only writes its own text
+  // node, and the final text is always restored (on completion, on a newer change, on fast scroll, on unmount).
   const rangeEl = useRef(null);
   const firstRange = useRef(true);
   useEffect(() => {
     const el = rangeEl.current;
-    el.textContent = timeline[active].range;
-    const skip = firstRange.current || !pinned || prefersReduced();
-    firstRange.current = false;
-    if (skip) return;
-    const tween = scrambleIn(el, { onComplete: () => { el.textContent = timeline[active].range; } });
-    return () => { tween.kill(); el.textContent = timeline[active].range; };
-  }, [active, pinned]);
-
-  // The active entry's bullet points stagger in as it takes the stage.
-  useEffect(() => {
-    if (!pinned) return;
-    const items = list.current.querySelectorAll(`:scope > .tl-entry:nth-child(${active + 1}) .tl-details li`);
-    const tween = gsap.fromTo(items, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: EASE, stagger: 0.08, overwrite: true });
-    return () => { tween.kill(); gsap.set(items, { clearProps: "all" }); };
+    const text = timeline[active].range;
+    if (firstRange.current || !pinned) {
+      firstRange.current = false;
+      decode(el, text, { duration: 0 }).kill();
+      return;
+    }
+    const run = decode(el, text);
+    return () => run.kill();
   }, [active, pinned]);
 
   const cur = timeline[active];
@@ -152,7 +152,7 @@ export const Timeline = () => {
       <div className="timeline-inner">
         <div className="timeline-left">
           <SectionIndex n="01" label="My story" testId="timeline-label" />
-          <h2 className="section-title timeline-heading mt-6">Let's go back in <em>time</em></h2>
+          <h2 className="section-title timeline-heading mt-6" dangerouslySetInnerHTML={TITLE} />
           <div className="timeline-year-box">
             <div ref={roller}>
               <YearRoller digits={cur.digits} scrubbed={pinned} />

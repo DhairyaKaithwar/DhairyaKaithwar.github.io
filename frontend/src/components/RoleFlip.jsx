@@ -1,21 +1,23 @@
 import { useEffect, useRef } from "react";
-import { gsap } from "@/lib/motion";
+import { gsap, decode } from "@/lib/motion";
 
 export const RoleFlip = ({ roles }) => {
   const ref = useRef(null);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const el = ref.current;
+    const decodes = [];
     const tl = gsap.timeline({ repeat: -1 });
     roles.forEach((_, k) => {
       const next = roles[(k + 1) % roles.length];
       tl.to(el, { rotateX: -90, opacity: 0.4, duration: 0.35, ease: "power2.in" }, "+=1.65")
-        .call(() => { gsap.to(el, { duration: 0.6, ease: "none", scrambleText: { text: next, chars: "abcdefghijklmnopqrstuvwxyz", speed: 0.9, revealDelay: 0.05 } }); })
+        .call(() => { decodes.push(decode(el, next, { duration: 0.5 })); })
         .fromTo(el, { rotateX: 90, opacity: 0.4 }, { rotateX: 0, opacity: 1, duration: 0.5, ease: "back.out(1.6)", immediateRender: false });
     });
     return () => {
       tl.kill();
-      el.textContent = roles[0];
+      decodes.forEach((d) => d.kill());
+      if (el.firstChild) el.firstChild.nodeValue = roles[0];
     };
   }, [roles]);
 

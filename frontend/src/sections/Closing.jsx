@@ -100,7 +100,9 @@ const toTop = () => {
   else window.scrollTo({ top: 0, behavior: prefersReduced() ? "auto" : "smooth" });
 };
 
+const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const [statementA, statementB] = contact.statement.split("reliable");
+const STATEMENT = { __html: `${esc(statementA)}<em>reliable</em>${esc(statementB)}` };
 
 export const Contact = () => {
   const root = useRef(null);
@@ -127,7 +129,7 @@ export const Contact = () => {
         <Crosshairs />
         <div className="contact-inner">
           <SectionIndex n="05" label="Contact" />
-          <h2 className="contact-statement" data-testid="contact-statement">{statementA}<em>reliable</em>{statementB}</h2>
+          <h2 className="contact-statement" data-testid="contact-statement" dangerouslySetInnerHTML={STATEMENT} />
           <div data-reveal className="mt-12 flex flex-wrap justify-center gap-3">
             <PillButton href={links.email} label="Email" testId="contact-email-btn" />
             <PillButton href={links.linkedin} label="LinkedIn" external testId="contact-linkedin-btn" />

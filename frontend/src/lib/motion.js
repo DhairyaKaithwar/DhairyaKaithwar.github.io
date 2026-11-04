@@ -5,10 +5,9 @@ import { CustomEase } from "gsap/CustomEase";
 import { SplitText } from "gsap/SplitText";
 import { Flip } from "gsap/Flip";
 import { Observer } from "gsap/Observer";
-import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 
-gsap.registerPlugin(ScrollTrigger, CustomEase, SplitText, Flip, Observer, ScrambleTextPlugin, DrawSVGPlugin);
+gsap.registerPlugin(ScrollTrigger, CustomEase, SplitText, Flip, Observer, DrawSVGPlugin);
 
 // Signature ease: soft expo-out. Registered once under the name "soft".
 CustomEase.create("soft", "0.32,0.72,0,1");
@@ -34,14 +33,51 @@ export const MQ = {
 export const prefersReduced = () => window.matchMedia(MQ.reduced).matches;
 export const isFinePointer = () => window.matchMedia(MQ.finePointer).matches;
 
-// Mono labels decode once as they enter (0.6s). The final text is always the real text.
-export const scrambleIn = (el, vars = {}) => {
-  const text = el.textContent;
-  return gsap.fromTo(
-    el,
-    { scrambleText: { text: "", chars: "01+/<>_", speed: 1 } },
-    { duration: 0.6, ease: "none", scrambleText: { text, chars: "01+/<>_", speed: 0.8, revealDelay: 0.1 }, ...vars },
-  );
+// True while the page is being scrolled fast (jump scrolls, flicks). Decorative decodes and count-ups
+// skip their animation then and write the final text straight away.
+let lastY = 0;
+let jumpUntil = 0;
+// Tracks big per-frame scroll jumps (immediate scrollTo, flicks) that Lenis reports as zero velocity.
+gsap.ticker.add(() => {
+  const y = window.scrollY;
+  if (Math.abs(y - lastY) > 350) jumpUntil = performance.now() + 500;
+  lastY = y;
+});
+export const fastScroll = () => Math.abs(window.__lenis?.velocity || 0) > 120 || performance.now() < jumpUntil;
+
+const GLYPHS = "01+/<>_";
+
+// Decode `el`'s text into `finalText` over ~0.6s. It only ever writes the element's own text node (never
+// replaces it), so React keeps owning the DOM, and it ALWAYS leaves the final text behind: on completion,
+// on kill, and immediately when reduced motion or a fast scroll is in play.
+export const decode = (el, finalText, { duration = 0.6, delay = 0 } = {}) => {
+  let node = el.firstChild;
+  if (!node || node.nodeType !== 3) {
+    node = document.createTextNode("");
+    el.textContent = "";
+    el.appendChild(node);
+  }
+  const settle = () => { node.nodeValue = finalText; };
+  if (prefersReduced() || fastScroll()) {
+    settle();
+    return { kill: settle };
+  }
+  const state = { p: 0 };
+  const tween = gsap.to(state, {
+    p: 1, duration, delay, ease: "none",
+    onUpdate: () => {
+      const keep = Math.floor(state.p * finalText.length);
+      let out = finalText.slice(0, keep);
+      for (let i = keep; i < finalText.length; i++) {
+        const ch = finalText[i];
+        out += ch === " " || ch === "\u2014" ? ch : GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+      }
+      node.nodeValue = out;
+    },
+    onComplete: settle,
+    onInterrupt: settle,
+  });
+  return { kill: () => { tween.kill(); settle(); } };
 };
 
 export { gsap, ScrollTrigger, SplitText, Flip, Observer };

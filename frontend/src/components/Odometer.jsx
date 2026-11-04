@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { gsap, ScrollTrigger, EASE, prefersReduced } from "@/lib/motion";
+import { gsap, ScrollTrigger, EASE, prefersReduced, fastScroll } from "@/lib/motion";
 
 const CYCLE = "01234567890123456789".split(""); // two turns, so each digit spins past a full cycle
 
@@ -12,21 +12,25 @@ export const Odometer = ({ value, delay = 0 }) => {
     if (reduced) return;
     const el = root.current;
     const strips = el.querySelectorAll(".odo-strip");
+    const final = (s) => -((10 + Number(s.dataset.digit)) / 20) * 100;
+    // Leave every digit on its real value: on completion, on cleanup, and on a fast scroll.
+    const settle = () => { gsap.killTweensOf(strips); gsap.set(strips, { yPercent: (i, t) => final(t) }); };
     const st = ScrollTrigger.create({
       trigger: el,
       start: "top 88%",
       once: true,
       onEnter: () => {
+        if (fastScroll()) return settle();
         strips.forEach((s, k) => {
-          const d = Number(s.dataset.digit);
-          gsap.to(s, { yPercent: -((10 + d) / 20) * 100, duration: 1.5 + k * 0.14, delay, ease: EASE });
+          gsap.to(s, { yPercent: final(s), duration: 1.2 + k * 0.12, delay, ease: EASE, onInterrupt: settle });
         });
       },
     });
+    const guard = gsap.ticker.add(() => { if (fastScroll() && gsap.isTweening(strips)) settle(); });
     return () => {
       st.kill();
-      gsap.killTweensOf(strips);
-      gsap.set(strips, { clearProps: "transform" });
+      gsap.ticker.remove(guard);
+      settle();
     };
   }, [value, delay, reduced]);
 
