@@ -2,34 +2,26 @@ import { useRef } from "react";
 import { NOISE } from "@/lib/gl";
 import { useGLField } from "@/components/useGLField";
 
-// Slow warm caustics: liquid light in the signal and lavender tones, drifting across a dark base.
+// A calm, low-contrast field from palette tints only. Dark: deep charcoal drifting toward the Museum green
+// (#034F46) at no more than 25% strength. Light: cream (#FFFFEB) toward a faint lavender (#F0D7FF) tint.
+// The drift is very slow and the amplitude small, so the brightest and darkest areas stay close in value.
 const FRAG = `
 precision mediump float;
 uniform vec2 uRes; uniform float uT; uniform float uDark;
 ${NOISE}
-float caustic(vec2 p, float t){
-  vec2 q = p + vec2(fbm(p * 1.3 + t * 0.6), fbm(p * 1.3 - t * 0.5 + 4.0));
-  float a = abs(fbm(q * 2.2 + t * 0.4) - 0.5);
-  float b = abs(fbm(q * 2.2 - t * 0.3 + 9.0) - 0.5);
-  return pow(1.0 - clamp(min(a, b) * 5.5, 0.0, 1.0), 3.0);
-}
 void main(){
   vec2 uv = gl_FragCoord.xy / uRes;
-  vec2 p = uv * vec2(uRes.x / uRes.y, 1.0) * 1.6;
-  float t = uT * 0.05;
-  float c1 = caustic(p, t);
-  float c2 = caustic(p * 0.8 + 3.0, t * 0.8);
-  vec3 orange = vec3(1.0, 0.66, 0.27);
-  vec3 lav = vec3(0.94, 0.84, 1.0);
-  vec3 base = mix(vec3(0.96, 0.95, 0.84), vec3(0.075, 0.07, 0.06), uDark);
-  vec3 col = base;
-  col += orange * c1 * mix(0.34, 0.3, uDark);
-  col += lav * c2 * mix(0.3, 0.2, uDark);
-  float glow = smoothstep(0.9, 0.0, length((uv - vec2(0.5, 0.55)) * vec2(1.0, 1.4)));
-  col += orange * glow * mix(0.06, 0.1, uDark);
-  float vig = smoothstep(1.2, 0.3, length(uv - 0.5));
-  col = mix(base * 0.9, col, vig);
-  gl_FragColor = vec4(col, 1.0);
+  vec2 p = uv * vec2(uRes.x / uRes.y, 1.0) * 1.1;
+  float t = uT * 0.012;
+  float f = fbm(p + vec2(t, -t * 0.7) + 1.7 * vec2(fbm(p * 0.9 + t), fbm(p * 0.9 - t + 5.0)));
+  float m = smoothstep(0.3, 0.8, f);
+  vec3 charcoal = vec3(0.075, 0.072, 0.065);
+  vec3 green = vec3(0.012, 0.31, 0.275);
+  vec3 cream = vec3(1.0, 1.0, 0.922);
+  vec3 lav = vec3(0.941, 0.843, 1.0);
+  vec3 dark = mix(charcoal, green, 0.25 * m);
+  vec3 light = mix(cream, lav, 0.38 * m);
+  gl_FragColor = vec4(mix(light, dark, uDark), 1.0);
 }
 `;
 
@@ -38,7 +30,7 @@ const isDark = () => (document.documentElement.classList.contains("dark") ? 1 : 
 export const LightField = () => {
   const canvas = useRef(null);
   const wrap = useRef(null);
-  useGLField(canvas, wrap, FRAG, { scale: 0.4, fps: 14, offset: 3, uniforms: () => ({ uDark: isDark() }) });
+  useGLField(canvas, wrap, FRAG, { scale: 0.3, fps: 10, offset: 3, uniforms: () => ({ uDark: isDark() }) });
   return (
     <div ref={wrap} className="light-field" aria-hidden="true">
       <canvas ref={canvas} />

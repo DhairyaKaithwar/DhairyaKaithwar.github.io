@@ -771,11 +771,12 @@ h1 em, h2 em { font-style: italic; font-weight: 400; }
 .contact-wrap { padding: 96px 0 24px; }
 .contact-band { overflow: hidden; min-height: min(78vh, 680px); display: flex; align-items: center; justify-content: center; border-radius: 36px; isolation: isolate; }
 .light-field { position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(60% 70% at 50% 55%, color-mix(in srgb, var(--signal) 14%, transparent), transparent 75%), var(--panel); }
+  background: linear-gradient(160deg, var(--panel), color-mix(in srgb, var(--deep) 22%, var(--panel))); }
+:root:not(.dark) .light-field { background: linear-gradient(160deg, #FFFFEB, color-mix(in srgb, #F0D7FF 38%, #FFFFEB)); }
 .light-field canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .light-field.no-gl canvas { display: none; }
 .contact-inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 88px 20px; max-width: 1180px; }
-.contact-inner .contact-statement { text-shadow: 0 2px 28px color-mix(in srgb, var(--bg) 55%, transparent); margin-top: 26px; max-width: 14ch; font-size: clamp(3rem, 8.2vw, 8rem); }
+.contact-inner .contact-statement { margin-top: 26px; max-width: 14ch; font-size: clamp(3rem, 8.2vw, 8rem); }
 .back-top-row { max-width: var(--page-width); margin: 20px auto 0; padding: 0 24px; }
 
 .site-footer { padding: 72px 14px 28px; overflow: hidden; }
@@ -962,3 +963,15 @@ h1 em, h2 em { font-style: italic; font-weight: 400; }
 html.menu-open .site-header { background: transparent; border-bottom-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
 
 .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 48px; }
+
+/* Soft scrim behind the heading and buttons so the text always has strong contrast over the field */
+.contact-inner::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 4% -6%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--bg) 84%, transparent) 0%, color-mix(in srgb, var(--bg) 70%, transparent) 55%, transparent 100%);
+  pointer-events: none;
+}
+.contact-inner .section-index { color: var(--text); }
