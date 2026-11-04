@@ -308,25 +308,106 @@ body { font-size: 17px; }
   .doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
 }
 
-/* Skills */
+/* Skills: marquee rows */
 .skill-label { font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
 .skill-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 
 .chip {
+  position: relative;
+  flex: none;
   padding: 10px 18px;
   border-radius: 999px;
   border: 1px solid var(--line);
   font-size: 16px;
   line-height: 1.2;
+  white-space: nowrap;
   transition: background-color 300ms var(--ease);
 }
-
 .chip:hover { background: var(--card); }
 
+.skill-group .marquee { margin-top: 16px; }
+.marquee {
+  position: relative;
+  min-width: 0;
+  overflow-x: clip;
+  overflow-y: visible;
+  clip-path: inset(-64px 0 -16px 0);
+}
+.marquee::before, .marquee::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 48px;
+  z-index: 2;
+  pointer-events: none;
+}
+.marquee::before { left: 0; background: linear-gradient(to right, var(--bg), transparent); }
+.marquee::after { right: 0; background: linear-gradient(to left, var(--bg), transparent); }
+.marquee-track { display: flex; width: max-content; will-change: transform; }
+.marquee-set { display: flex; flex: none; gap: 10px; padding-right: 10px; }
+
+/* Linked pills: orange glow and an "Used in Exhibit" tag on hover, focus or tap */
+.chip-linked { padding: 0; }
+.chip-btn {
+  padding: 10px 18px;
+  border-radius: 999px;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.chip-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chip-tag {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  z-index: 3;
+  padding-bottom: 8px;
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition: opacity 250ms var(--ease), transform 250ms var(--ease);
+}
+.chip-tag > span {
+  display: block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: 13px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.chip-tag a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--accent); }
+.chip-linked:focus-within, .chip-linked.is-open {
+  z-index: 3;
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 22%, var(--bg));
+  box-shadow: 0 0 0 4px rgba(255, 169, 70, 0.16), 0 0 18px rgba(255, 169, 70, 0.32);
+}
+.chip-linked:focus-within .chip-tag, .chip-linked.is-open .chip-tag { opacity: 1; transform: none; pointer-events: auto; }
+@media (hover: hover) {
+  .chip-linked:hover {
+    z-index: 3;
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 22%, var(--bg));
+    box-shadow: 0 0 0 4px rgba(255, 169, 70, 0.16), 0 0 18px rgba(255, 169, 70, 0.32);
+  }
+  .chip-linked:hover .chip-tag { opacity: 1; transform: none; pointer-events: auto; }
+}
+
+/* Reduced motion: static wrapped pills, tags always visible inline */
+.skill-chips .chip-linked { display: inline-flex; align-items: center; }
+.skill-chips .chip-tag-static { position: static; opacity: 1; transform: none; pointer-events: auto; padding: 0 12px 0 0; }
+.skill-chips .chip-tag-static > span { padding: 0; border: 0; background: none; font-size: 13px; }
+
 @media (min-width: 768px) {
-  .skill-group { display: grid; grid-template-columns: 220px 1fr; gap: 32px; align-items: start; }
+  .skill-group { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; align-items: center; }
   .skill-chips { margin-top: 0; }
-  .skill-label { padding-top: 14px; }
+  .skill-group .marquee { margin-top: 0; }
+  .skill-label { padding-top: 0; }
 }
 
 /* Achievements */

@@ -1,21 +1,8 @@
 import { PillButton } from "@/components/Soft";
-import { skills, achievementTiles, links, contact } from "@/content";
+import { SkillRows } from "@/components/SkillRows";
+import { achievementTiles, links, contact } from "@/content";
 
-export const Skills = () => (
-  <section id="skills" data-testid="skills-section" className="section">
-    <h2 data-reveal className="section-title">Skills</h2>
-    <div className="mt-16 flex flex-col gap-12">
-      {skills.map((s) => (
-        <div key={s.group} data-reveal className="skill-group" data-testid={`skills-${s.group.split(" ")[0].toLowerCase()}`}>
-          <p className="skill-label">{s.group}</p>
-          <ul className="skill-chips">
-            {s.items.split(", ").map((item) => <li key={item} className="chip">{item}</li>)}
-          </ul>
-        </div>
-      ))}
-    </div>
-  </section>
-);
+export const Skills = SkillRows;
 
 export const Achievements = () => (
   <section id="achievements" data-testid="achievements-section" className="section">
