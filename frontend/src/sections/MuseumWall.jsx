@@ -8,8 +8,9 @@ import { Crosshairs } from "@/components/BlueprintGrid";
 import { Viz1 } from "@/components/viz/Viz1";
 import { Viz2 } from "@/components/viz/Viz2";
 import { Viz3 } from "@/components/viz/Viz3";
+import { Viz4 } from "@/components/viz/Viz4";
 
-const VIZ = { 1: Viz1, 2: Viz2, 3: Viz3 };
+const VIZ = { 1: Viz1, 2: Viz2, 3: Viz3, 4: Viz4 };
 
 const N = exhibits.length;
 const pad = (n) => String(n).padStart(2, "0");
