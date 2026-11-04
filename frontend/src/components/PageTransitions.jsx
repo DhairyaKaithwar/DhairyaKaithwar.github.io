@@ -1,15 +1,13 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { useLocation, useNavigate, useNavigationType } from "react-router-dom";
-import { gsap, ScrollTrigger, prefersReduced } from "@/lib/motion";
+import { ScrollTrigger } from "@/lib/motion";
 
-// A green curtain wipes up between pages. Scroll is restored when going back.
+// In-app links navigate without a full reload, and scroll is restored when going back.
 export const PageTransitions = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const type = useNavigationType();
-  const curtain = useRef(null);
   const positions = useRef(new Map());
-  const pending = useRef(false);
   const shownKey = useRef(location.key); // the page already on screen (first load or reload)
   const here = useRef(location);
   here.current = location;
@@ -26,33 +24,26 @@ export const PageTransitions = () => {
       if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
       const url = new URL(a.href, window.location.href);
       if (url.origin !== window.location.origin) return;
-      if (url.pathname === here.current.pathname) return;
-      e.preventDefault();
-      positions.current.set(here.current.key, window.scrollY);
-      const to = url.pathname + url.search + url.hash;
-      if (prefersReduced()) {
-        navigate(to);
+      if (url.pathname === here.current.pathname) {
+        // Already on this page: a plain link to it (the name in the header) scrolls to the top instead of reloading.
+        if (url.hash || url.search !== here.current.search) return;
+        e.preventDefault();
+        if (window.__lenis) window.__lenis.scrollTo(0, { duration: 1.4 });
+        else window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
-      window.__lenis?.stop();
-      gsap.fromTo(
-        curtain.current,
-        { yPercent: 112, display: "block" },
-        { yPercent: 0, duration: 0.75, ease: "power3.inOut", onComplete: () => { pending.current = true; navigate(to); } },
-      );
+      e.preventDefault();
+      positions.current.set(here.current.key, window.scrollY);
+      navigate(url.pathname + url.search + url.hash);
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
   }, [navigate]);
 
-  // A new page is in place: restore or reset scroll, then lift the curtain.
+  // A new page is in place: restore the saved scroll (back/forward) or start at the top.
   useLayoutEffect(() => {
-    // Same page as before (first load, reload, or React StrictMode re-running this effect): no curtain.
-    if (shownKey.current === location.key) return;
+    if (shownKey.current === location.key) return; // first load, reload, or StrictMode re-run
     shownKey.current = location.key;
-    const el = curtain.current;
-    const cover = !pending.current && !prefersReduced();
-    if (cover) gsap.set(el, { yPercent: 0, display: "block" }); // back/forward: cover first, then reveal
     const y = type === "POP" ? positions.current.get(location.key) ?? 0 : 0;
     const settle = () => {
       ScrollTrigger.refresh();
@@ -61,29 +52,12 @@ export const PageTransitions = () => {
       if (window.__lenis) {
         window.__lenis.resize(); // the new page has a different height
         window.__lenis.scrollTo(target, { immediate: true, force: true });
-      }
-      else window.scrollTo(0, target);
+      } else window.scrollTo(0, target);
     };
     window.scrollTo(0, 0);
-    const r1 = requestAnimationFrame(() => requestAnimationFrame(settle));
-    const reveal = () => {
-      pending.current = false;
-      window.__lenis?.start();
-      if (prefersReduced()) {
-        gsap.set(el, { display: "none" });
-        return;
-      }
-      gsap.to(el, {
-        yPercent: -100, duration: 0.75, ease: "power3.inOut", delay: 0.1,
-        onComplete: () => gsap.set(el, { display: "none", yPercent: 112 }),
-      });
-    };
-    const t = setTimeout(reveal, 120);
-    return () => {
-      cancelAnimationFrame(r1);
-      clearTimeout(t);
-    };
+    const r = requestAnimationFrame(() => requestAnimationFrame(settle));
+    return () => cancelAnimationFrame(r);
   }, [location, type]);
 
-  return <div ref={curtain} className="page-curtain" aria-hidden="true" />;
+  return null;
 };

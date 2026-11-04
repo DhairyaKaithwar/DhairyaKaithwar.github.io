@@ -413,7 +413,7 @@ body { font-size: 17px; }
   .back-top:hover .pill-label > span:last-child, .back-top:focus-visible .pill-label > span:last-child { transform: none; }
 }
 
-/* Cursor follower dot and page curtain */
+/* Cursor follower dot */
 .cursor-dot {
   position: fixed;
   left: 0;
@@ -430,28 +430,6 @@ body { font-size: 17px; }
 .dark .cursor-dot { mix-blend-mode: normal; }
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .cursor-dot { display: none; } }
 
-.page-curtain {
-  position: fixed;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 100vh;
-  z-index: 9999;
-  display: none;
-  background: #034F46;
-  transform: translateY(100%);
-  pointer-events: none;
-}
-.page-curtain::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -11vh;
-  height: 12vh;
-  background: #034F46;
-  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-}
 
 /* Hide the system cursor only while the follower dot is active (fine pointer, motion allowed) */
 html.has-cursor-dot, html.has-cursor-dot * { cursor: none !important; }
@@ -887,8 +865,6 @@ h1 em, h2 em { font-style: italic; font-weight: 400; }
 .story-index a.is-on.tone-fix { color: var(--fix-ink); } .story-index a.is-on.tone-signal { color: var(--signal-ink); }
 .story-index a:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 4px; }
 
-/* curtain uses the deep green */
-.page-curtain, .page-curtain::before { background: var(--deep); }
 
 /* /wispr in the same system */
 .wispr-card { margin-left: 7px; margin-right: 7px; }
