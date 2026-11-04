@@ -5,6 +5,9 @@ import { exhibits } from "@/content";
 import { PillButton } from "@/components/Soft";
 import { SectionIndex } from "@/components/SectionIndex";
 import { Crosshairs } from "@/components/BlueprintGrid";
+import { Viz1 } from "@/components/viz/Viz1";
+
+const VIZ = { 1: Viz1 };
 
 const N = exhibits.length;
 const pad = (n) => String(n).padStart(2, "0");
@@ -100,7 +103,7 @@ const Card = ({ ex, n, open, setOpen, inertOn }) => {
           </>
         )}
       </div>
-      <div className="viz" data-viz={n} aria-hidden="true" />
+      <div className="viz" data-viz={n} aria-hidden="true">{VIZ[n] ? (() => { const V = VIZ[n]; return <V />; })() : null}</div>
       <blockquote className="exhibit-quote">{ex.Lesson}</blockquote>
       <div className="exhibit-cta">
         <PillButton href={`/museum-of-failures/${n}`} label="Read the full story" testId={`museum-exhibit-${n}-story-btn`} />
