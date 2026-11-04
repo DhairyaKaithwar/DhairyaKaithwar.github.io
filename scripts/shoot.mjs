@@ -115,7 +115,7 @@ async function runConfig({ w, h, theme, reduced }) {
       if (!want(name.slice(3))) continue;
       const top = await absTop(page, sel);
       if (top == null) continue;
-      await scrollToY(page, top, 1500);
+      await scrollToY(page, top, name === "05-achievements" ? 3800 : 2200);
       await shot(name);
     }
   }

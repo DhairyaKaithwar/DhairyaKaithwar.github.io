@@ -21,7 +21,7 @@ const useHeroReveal = (ref, ready) => {
     mm.add(MQ.motion, () => {
       const q = gsap.utils.selector(ref.current);
       const split = SplitText.create(q(".hero-greet-text")[0], { type: "words", mask: "words" });
-      const tl = gsap.timeline({ defaults: { ease: EASE } });
+      const tl = gsap.timeline({ defaults: { ease: EASE }, onComplete: () => split.revert() });
       tl.from(split.words, { yPercent: 110, duration: 0.7, stagger: 0.05 }, 0)
         .from(q(".role-wrap"), { opacity: 0, y: 14, duration: 0.6 }, 0.3)
         .from(q(".hero-in"), { opacity: 0, y: 18, duration: DUR.reveal * 0.8, stagger: STAGGER.tight }, 0.4);

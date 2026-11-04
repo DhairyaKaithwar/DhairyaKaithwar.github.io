@@ -445,10 +445,10 @@ body { font-size: 17px; }
 
 .contact-statement {
   margin-top: 24px;
-  max-width: 1100px;
-  font-size: clamp(3rem, 8.5vw, 8rem);
+  max-width: 1200px;
+  font-size: clamp(3.25rem, 9.5vw, 9rem);
   font-weight: 500;
-  line-height: 0.98;
+  line-height: 1.06;
   letter-spacing: -0.025em;
 }
 
@@ -574,4 +574,33 @@ body { font-size: 17px; }
 
 @media (min-width: 1024px) and (max-width: 1279px) {
   .door-no { padding: 5px 9px; font-size: 10.5px; letter-spacing: 0.1em; }
+}
+
+/* Odometer numbers */
+.odo { display: inline-flex; font-variant-numeric: tabular-nums lining-nums; }
+.odo > * { display: block; height: 0.95em; line-height: 0.95; }
+.odo-col { overflow: clip; }
+.odo-strip { display: flex; flex-direction: column; will-change: transform; }
+.odo-strip > span { display: block; height: 0.95em; line-height: 0.95; }
+.stat-tile { will-change: transform; transform-style: preserve-3d; }
+
+/* Back to top */
+.back-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 4px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.back-top:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 8px; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .back-top .pill-label > span { transition: transform 250ms var(--ease); }
+  .back-top:hover .pill-label > span:first-child, .back-top:focus-visible .pill-label > span:first-child { transform: translateY(-110%); }
+  .back-top:hover .pill-label > span:last-child, .back-top:focus-visible .pill-label > span:last-child { transform: none; }
 }
