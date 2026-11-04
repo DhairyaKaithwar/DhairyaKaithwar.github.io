@@ -93,7 +93,7 @@ export const achievementTiles = [
 export const roles = ["Full-stack engineer", "Backend engineer", "Builder of agentic AI systems"];
 
 export const links = {
-  resume: "",
+  resume: "https://drive.google.com/file/d/12kcTQQc5pG6ClJ3q_k-U0hg3qhB3uK8e/view?usp=drive_link",
   linkedin: "https://www.linkedin.com/in/dhairya-kaithwar-570033133",
   github: "https://github.com/DhairyaKaithwar",
   email: "mailto:dhairya9d@gmail.com",
