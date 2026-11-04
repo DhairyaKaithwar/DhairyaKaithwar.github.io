@@ -25,7 +25,7 @@ const useMagnet = (ref, enabled) => {
   }, [ref, enabled]);
 };
 
-export const PillButton = ({ href, label, testId, title, external, magnetic }) => {
+export const PillButton = ({ href, label, testId, title, external, magnetic, Icon = ArrowUpRight, onClick }) => {
   const ref = useRef(null);
   const missing = !href;
   useMagnet(ref, magnetic);
@@ -37,14 +37,14 @@ export const PillButton = ({ href, label, testId, title, external, magnetic }) =
       title={missing ? `Placeholder: ${label} link missing` : title}
       className="pill"
       {...(external && !missing ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      onClick={missing ? (e) => e.preventDefault() : undefined}
+      onClick={missing ? (e) => e.preventDefault() : onClick}
     >
       <span className="pill-label">
         <span>{label}</span>
         <span aria-hidden="true">{label}</span>
       </span>
       <span className="pill-icon">
-        <ArrowUpRight size={16} weight="light" />
+        <Icon size={16} weight="light" />
       </span>
     </a>
   );
