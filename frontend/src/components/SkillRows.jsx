@@ -221,7 +221,7 @@ export const SkillRows = () => {
 
   return (
     <section id="skills" ref={section} data-testid="skills-section" className="section">
-      <SectionIndex n="03" label="Skills" />
+      <SectionIndex n="04" label="Skills" />
       <h2 className="section-title mt-6">Skills</h2>
       <div className="mt-16 flex flex-col gap-12">
         {skills.map((s, i) => (

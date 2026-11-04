@@ -5,6 +5,7 @@ import { useScrambleLabels } from "@/lib/scramble";
 import { Hero } from "@/sections/Hero";
 import { Intro } from "@/components/Intro";
 import { Timeline } from "@/sections/Timeline";
+import { DigicraftWork } from "@/sections/DigicraftWork";
 import { MuseumWall } from "@/sections/MuseumWall";
 import { Skills, Achievements, Contact } from "@/sections/Closing";
 import { Footer } from "@/components/Footer";
@@ -33,6 +34,7 @@ export default function Home() {
       {!ready && <Intro onDone={onIntroDone} onWipe={onWipe} />}
       <Hero ready={ready} portrait={portrait} />
       <Timeline />
+      <DigicraftWork />
       <MuseumWall />
       <Skills />
       <Achievements />

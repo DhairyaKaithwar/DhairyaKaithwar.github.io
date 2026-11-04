@@ -76,7 +76,7 @@ export const Achievements = () => {
 
   return (
     <section id="achievements" data-testid="achievements-section" className="section">
-      <SectionIndex n="04" label="Achievements" />
+      <SectionIndex n="05" label="Achievements" />
       <h2 className="section-title mt-6">Achievements</h2>
       <div ref={grid} className="stat-grid" data-testid="achievements-list">
         {achievementTiles.map((t, i) => (
@@ -128,7 +128,7 @@ export const Contact = () => {
         <LightField />
         <Crosshairs />
         <div className="contact-inner">
-          <SectionIndex n="05" label="Contact" />
+          <SectionIndex n="06" label="Contact" />
           <h2 className="contact-statement" data-testid="contact-statement" dangerouslySetInnerHTML={STATEMENT} />
           <div data-reveal className="mt-12 flex flex-wrap justify-center gap-3">
             <PillButton href={links.email} label="Email" testId="contact-email-btn" />

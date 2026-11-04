@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { gsap, MQ } from "@/lib/motion";
 
-const TARGETS = "a, button, [role='button'], .exhibit-toggle, .exhibit-jump, .chip-btn, .stat-tile";
+const TARGETS = "a, button, [role='button'], .exhibit-toggle, .exhibit-jump, .chip-btn, .stat-tile, .chip-link";
 
 // A small follower dot (desktop, fine pointer, motion allowed). It grows over links and doors.
 export const Cursor = () => {

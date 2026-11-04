@@ -226,7 +226,7 @@ export const MuseumWall = () => {
       <div className="panel museum-panel">
         <Crosshairs />
         <div className="museum-top">
-          <SectionIndex n="02" label="Museum of Failures" />
+          <SectionIndex n="03" label="Museum of Failures" />
           <h2 className="section-title museum-title" dangerouslySetInnerHTML={TITLE} />
         </div>
         <div ref={stage} className="exhibit-stage" data-testid="museum-doors">

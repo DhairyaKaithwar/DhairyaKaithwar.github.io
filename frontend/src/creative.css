@@ -874,3 +874,54 @@ h1 em, h2 em { font-style: italic; font-weight: 400; }
 .story-article > .section-index { display: inline-flex; margin-bottom: 14px; }
 
 .cord:focus-visible { outline: 2px solid var(--signal); outline-offset: 6px; border-radius: 12px; }
+
+/* ======================================================================
+   Work at Digicraft: bento of five glass cards
+   ====================================================================== */
+.exhibit-card.tone-signal { --tone: var(--signal); }
+.tone-signal { --tone-ink: var(--signal-ink); }
+
+.dc-wrap { padding: 64px 0; }
+.dc-panel { padding: 56px 16px 40px; background:
+    repeating-linear-gradient(90deg, var(--grid-line) 0 1px, transparent 1px calc(100% / 12)),
+    repeating-linear-gradient(180deg, var(--grid-line) 0 1px, transparent 1px 120px),
+    var(--panel); overflow: hidden; }
+.dc-top { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.dc-wrap .section-title { font-size: clamp(2.25rem, 4.2vw, 4rem); margin: 0; }
+
+.dc-grid { display: grid; grid-template-columns: 1fr; gap: 28px; margin: 44px auto 28px; max-width: 1180px; }
+.dc-card { gap: 12px; padding: 24px 24px 22px; }
+.dc-line { font-size: 15px; line-height: 1.5; color: color-mix(in srgb, var(--text) 82%, transparent); }
+.dc-viz { flex: none; height: 118px; min-height: 0; }
+.dc-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.dc-card .chip { padding: 6px 12px; font-size: 13px; background: var(--glass); border: 1px solid color-mix(in srgb, var(--tone) 35%, var(--hairline)); }
+.dc-card .chip-link { text-decoration: none; color: var(--tone-ink); border-color: var(--tone-ink); transition: background-color 250ms var(--ease); }
+.dc-card .chip-link:hover { background: color-mix(in srgb, var(--tone) 16%, transparent); }
+.dc-card .chip-link:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+
+.dc-also { max-width: 1180px; margin: 44px auto 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.dc-also-label { color: var(--muted); }
+.dc-also .chip { padding: 8px 14px; font-size: 14px; }
+
+@media (min-width: 768px) {
+  .dc-panel { padding: 72px 28px 48px; }
+  .dc-grid { grid-template-columns: repeat(2, 1fr); }
+  .dc-4 { grid-column: 1 / -1; }
+}
+@media (min-width: 1024px) {
+  .dc-grid { grid-template-columns: repeat(6, 1fr); }
+  .dc-1, .dc-2, .dc-3, .dc-5 { grid-column: span 2; }
+  .dc-4 { grid-column: span 4; }
+  .dc-4 .dc-viz { height: 150px; }
+  .dc-4 .exhibit-title { font-size: clamp(1.8rem, 2.6vw, 2.4rem); }
+  .dc-4 .dc-line { font-size: 16px; max-width: 56ch; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* static 2-column grid in reading order, no spans */
+  .dc-grid { grid-template-columns: 1fr; }
+  .dc-4 { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 768px) {
+  .dc-grid { grid-template-columns: repeat(2, 1fr); }
+  .dc-1, .dc-2, .dc-3, .dc-4, .dc-5 { grid-column: auto; }
+}
