@@ -28,6 +28,6 @@ def test_legacy_zip_not_served():
 
 
 def test_spa_routes():
-    for p in ["/", "/wispr", "/WISPR", "/whisper"]:
+    for p in ["/", "/museum-of-failures/1"]:
         r = requests.get(f"{BASE_URL}{p}", timeout=20)
         assert r.status_code == 200 and 'id="root"' in r.text, p

@@ -1,8 +1,7 @@
 import "@/App.css";
 import "@/creative.css";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "@/pages/Home";
-import Wispr from "@/pages/Wispr";
 import Story from "@/pages/Story";
 import { useParams } from "react-router-dom";
 
@@ -17,7 +16,7 @@ import { useSmoothScroll } from "@/lib/smoothScroll";
 function App() {
   useSmoothScroll();
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={process.env.PUBLIC_URL}>
       <BlueprintGrid />
       <div className="grain" aria-hidden="true" />
       <Nav />
@@ -26,8 +25,6 @@ function App() {
       <PageTransitions />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/wispr" element={<Wispr />} />
-        <Route path="/whisper" element={<Navigate to="/wispr" replace />} />
         <Route path="/museum-of-failures/:id" element={<StoryRoute />} />
       </Routes>
     </BrowserRouter>

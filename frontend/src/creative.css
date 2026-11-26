@@ -278,38 +278,6 @@ body { font-size: 17px; }
   letter-spacing: -0.025em;
 }
 
-/* /wispr page */
-.wispr-label {
-  display: inline-block;
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.wispr-log { display: flex; flex-direction: column; gap: 32px; counter-reset: log; }
-.wispr-log li {
-  position: relative;
-  padding-left: 48px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  counter-increment: log;
-}
-.wispr-log li::before {
-  content: counter(log, decimal-leading-zero);
-  position: absolute;
-  left: 0;
-  top: 0;
-  font-family: "EB Garamond", serif;
-  font-size: 1.5rem;
-  color: var(--signal-ink);
-}
-.wispr-compare { display: grid; gap: 16px; max-width: 960px; }
-@media (min-width: 768px) { .wispr-compare { grid-template-columns: 1fr 2fr; } }
-.wispr-card { padding: 24px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); }
-.wispr-back { color: var(--text); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line); }
-.wispr-back:hover { text-decoration-color: var(--accent); }
-
 /* Story pages: "Museum of Failures:" sits as a small label above the title */
 .story-kicker {
   display: block;
@@ -429,7 +397,7 @@ html.has-cursor-dot, html.has-cursor-dot * { cursor: none !important; }
 /* Mono readout labels: section indices, counters, ranges, field labels */
 .mono,
 .label-chip, .skill-label, .tl-range, .tl-counter, .tl-current-range,
-.museum-count, .wispr-label {
+.museum-count {
   font-family: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   font-size: 12px;
   font-weight: 400;
@@ -500,7 +468,7 @@ h1 em, h2 em { font-style: italic; font-weight: 400; }
 
 /* Double-Bezel glass: inner surface is the element, the shell is two rings (outer radius = inner + 6px) */
 .bezel,
-.role-box, .wispr-card {
+.role-box {
   background: var(--glass);
   border: 0;
   border-radius: 22px;
@@ -845,11 +813,6 @@ h1 em, h2 em { font-style: italic; font-weight: 400; }
 .story-index a:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 4px; }
 
 
-/* /wispr in the same system */
-.wispr-card { margin-left: 7px; margin-right: 7px; }
-.video-slot { background: var(--glass); border: 0; border-radius: 22px; box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 14%, transparent), 0 0 0 6px var(--glass); outline: 1px solid var(--hairline); outline-offset: 6px; margin-left: 7px; margin-right: 7px; }
-.wispr-log li::before { font-family: "Geist Mono", ui-monospace, monospace; color: var(--signal-ink); }
-
 .story-article > .section-index { display: inline-flex; margin-bottom: 14px; }
 
 .cord:focus-visible { outline: 2px solid var(--signal); outline-offset: 6px; border-radius: 12px; }
@@ -992,8 +955,3 @@ html.menu-open .site-header { background: transparent; border-bottom-color: tran
   /* clear the note and the card's 6px outer ring */
   .museum-wall.is-pinned .exhibit-stage { margin-top: 24px; }
 }
-
-/* /wispr: responsive 16:9 video embed and log entry titles */
-.video-slot { display: block; position: relative; width: 100%; max-width: 960px; min-width: 0; aspect-ratio: 16 / 9; overflow: hidden; }
-.video-slot iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: inherit; background: var(--panel); }
-.wispr-log-title { font-family: "EB Garamond", serif; font-size: 1.4rem; font-weight: 500; line-height: 1.15; color: var(--text); }

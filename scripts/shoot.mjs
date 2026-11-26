@@ -122,7 +122,7 @@ async function runConfig({ w, h, theme, reduced }) {
   }
 
   if (want("pages") && !introRun) {
-    for (const path of ["/museum-of-failures/1", "/wispr"]) {
+    for (const path of ["/museum-of-failures/1"]) {
       await page.goto(URL + path, { waitUntil: "networkidle" });
       await wait(1500);
       await shot(`07-page${path.replace(/\W+/g, "-")}`);

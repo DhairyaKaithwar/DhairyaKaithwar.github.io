@@ -10,7 +10,7 @@ const init = (t) => { localStorage.setItem("theme", t); sessionStorage.setItem("
 
 // 1. console errors per route, both themes
 for (const theme of ["dark", "light"]) {
-  for (const path of ["/", "/museum-of-failures/1", "/museum-of-failures/2", "/museum-of-failures/3", "/museum-of-failures/4", "/wispr", "/whisper"]) {
+  for (const path of ["/", "/museum-of-failures/1", "/museum-of-failures/2", "/museum-of-failures/3", "/museum-of-failures/4"]) {
     const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
     const errs = []; p.on("console", (m) => m.type() === "error" && errs.push(m.text())); p.on("pageerror", (e) => errs.push(String(e)));
     await p.addInitScript(init, theme);
